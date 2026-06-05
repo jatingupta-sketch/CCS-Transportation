@@ -1,0 +1,118 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-04-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <template lwc:if={isOpen}>
+        <section class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-container">
+
+                <!-- Header -->
+                <header class="modal-header">
+                    <h2 id="modal-title" class="modal-title">{labels.confirmTitle}</h2>
+                    <button class="modal-close" type="button" onclick={handleClose} aria-label="Close">
+                        <lightning-icon icon-name="utility:close" size="small" class="modal-close-icon"></lightning-icon>
+                    </button>
+                </header>
+
+                <!-- Body -->
+                <div class="modal-body">
+
+                    <template for:each={ridesForReview} for:item="ride" for:index="idx">
+                        <div key={ride.id} class="ride-block">
+
+                            <h3 class="ride-title">
+                                {ride.titleLabel}
+                                <span class={ride.badgeClass}>{ride.badgeText}</span>
+                            </h3>
+
+                            <div class="ride-grid">
+                                <div class="grid-row">
+                                    <span class="grid-label">{labels.pickupLocation}</span>
+                                    <span class="grid-value">{ride.pickupLabel}</span>
+                                </div>
+
+                                <div class="grid-row">
+                                    <span class="grid-label">{labels.destination}</span>
+                                    <span class="grid-value">{ride.destinationLabel}</span>
+                                </div>
+
+                                <div class="grid-row">
+                                    <span class="grid-label">{labels.date}</span>
+                                    <span class="grid-value">{ride.dateLabel}</span>
+                                </div>
+
+                                <!-- Time fields: One-way OR round-trip -->
+                                <template lwc:if={ride.isRoundTrip}>
+                                    <div class="grid-row">
+                                        <span class="grid-label">{labels.startTime}</span>
+                                        <span class="grid-value">{ride.startTimeLabel}</span>
+                                    </div>
+                                    <div class="grid-row">
+                                        <span class="grid-label">{labels.endTime}</span>
+                                        <span class="grid-value">{ride.endTimeLabel}</span>
+                                    </div>
+                                </template>
+
+                                <template lwc:if={ride.isOneWay}>
+                                    <div class="grid-row">
+                                        <span class="grid-label">{labels.appointmentTime}</span>
+                                        <span class="grid-value">{ride.oneWayTimeLabel}</span>
+                                    </div>
+                                </template>
+
+                                <div class="grid-row">
+                                    <span class="grid-label">{labels.personalItems}</span>
+                                    <span class="grid-value">{ride.personalItemsLabel}</span>
+                                </div>
+
+                                <div class="grid-row">
+                                    <span class="grid-label">{labels.passengers}</span>
+                                    <span class="grid-value">{labels.myself}</span>
+                                </div>
+
+                                <div class="grid-row">
+                                    <span class="grid-label">{labels.bookingPurposes}</span>
+                                    <span class="grid-value">{ride.bookingPurposesLabel}</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </template>
+
+                </div>
+
+                <!-- Footer -->
+                <footer class="modal-footer">
+                    <button
+                        class="btn-secondary"
+                        type="button"
+                        onclick={handleClose}
+                        disabled={isSaving}>
+                        {labels.makeChanges}
+                    </button>
+
+                    <button
+                        class="btn-primary"
+                        type="button"
+                        onclick={handleConfirm}
+                        disabled={isSaving}>
+
+                        <template lwc:if={isSaving}>
+                            <lightning-spinner alternative-text="Saving" size="small" variant="inverse"></lightning-spinner>
+                            <span class="btn-text">{labels.saving}</span>
+                        </template>
+
+                        <template lwc:if={notSaving}>
+                            <span class="btn-text">{labels.confirm}</span>
+                        </template>
+                    </button>
+                </footer>
+
+            </div>
+        </section>
+    </template>
+</template>

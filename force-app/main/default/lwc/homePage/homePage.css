@@ -1,0 +1,205 @@
+/* ═══════════════════════════════════════════
+   HOST
+   ═══════════════════════════════════════════ */
+:host {
+    display: block;
+    width: 100%;
+}
+
+.home-container {
+    padding: 24px 32px 40px;
+    background: #ffffff;
+    /* max-width: 1400px; */
+    margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════
+   TOP ACTION — Request Ride
+   ═══════════════════════════════════════════ */
+.top-action {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+}
+
+.btn-request {
+    --sds-c-button-brand-color-background: #1B2A4A;
+    --sds-c-button-brand-color-border: #1B2A4A;
+    --sds-c-button-brand-color-background-hover: #2D3F5E;
+    --sds-c-button-brand-color-border-hover: #2D3F5E;
+    --slds-c-button-radius-border: 2rem;
+}
+
+/* ═══════════════════════════════════════════
+   EMPTY CARD (no next ride)
+   ═══════════════════════════════════════════ */
+.empty-card {
+    background: #f8f8f8;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 40px 32px;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.empty-card-text {
+    font-size: 16px;
+    color: #706e6b;
+    margin: 0;
+}
+
+/* ═══════════════════════════════════════════
+   UPCOMING RIDE REQUESTS SECTION
+   ═══════════════════════════════════════════ */
+.upcoming-section {
+    margin-top: 8px;
+}
+
+.upcoming-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.upcoming-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+/* View Empty State button — purple pill */
+.btn-view-empty {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 2px solid #7c3aed;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #7c3aed;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+.btn-view-empty:hover { background: #f5f0ff; }
+.btn-empty-icon { --sds-c-icon-color-foreground-default: #7c3aed; }
+
+/* ═══════════════════════════════════════════
+   MINI TABLE (same styles as upcomingRides)
+   ═══════════════════════════════════════════ */
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.rides-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* Header */
+.sortable-th {
+    position: relative;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid #dddbda;
+    border-right: 1px solid #c9c7c5;
+    background: #fafaf9;
+    user-select: none;
+}
+.sortable-th:hover { background: #f3f2f2; }
+.sortable-th:last-of-type { border-right: none; }
+
+.th-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: calc(100% - 8px);
+    cursor: pointer;
+}
+
+.th-label {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: #3e3e3c;
+}
+
+.sort-icon {
+    --sds-c-icon-color-foreground-default: #706e6b;
+    flex-shrink: 0;
+}
+
+.action-th {
+    width: 56px;
+    min-width: 56px;
+    background: #fafaf9;
+    border-bottom: 2px solid #dddbda;
+}
+
+/* Body rows */
+.ride-row td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 0.875rem;
+    color: #3e3e3c;
+    vertical-align: middle;
+}
+.ride-row:hover { background-color: #f3f2f2; }
+.ride-row td .slds-truncate { max-width: 100%; }
+
+.denied-row,
+.denied-row:hover { background-color: #FFF8E1 !important; }
+
+.cancelled-row { background-color: #f8f8f8; }
+.cancelled-row:hover { background-color: #f0f0f0 !important; }
+
+.pickup-link {
+    color: #0070d2;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+.pickup-link:hover { text-decoration: underline; color: #005fb2; }
+
+.cell-action {
+    text-align: center;
+    width: 56px;
+    min-width: 56px;
+}
+
+/* Status badges */
+.status-badge { font-size: 0.875rem; font-weight: 500; }
+.status-denied { color: #c23934; font-weight: 700; text-transform: uppercase; }
+.status-confirmed { color: #3e3e3c; }
+.status-pending { color: #3e3e3c; }
+.status-cancelled { color: #706e6b; font-style: italic; }
+
+/* Empty state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    color: #706e6b;
+}
+
+.empty-text {
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 767px) {
+    .home-container { padding: 16px; }
+    .upcoming-title { font-size: 22px; }
+    .rides-table { font-size: 0.8125rem; }
+    .ride-row td { padding: 0.5rem 0.5rem; }
+}

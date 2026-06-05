@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+	<types>
+		<members>*</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>homePage</members>
+		<members>myNextRide</members>
+		<members>myProfilePage</members>
+		<members>requestRide</members>
+		<members>rideBookingPurposes</members>
+		<members>rideCard</members>
+		<members>rideConfirmationModal</members>
+		<members>rideDateTimePicker</members>
+		<members>rideDetail</members>
+		<members>rideDetailHeader</members>
+		<members>rideDetailSummary</members>
+		<members>rideFieldDisplay</members>
+		<members>rideLocationSelector</members>
+		<members>rideMultiSelect</members>
+		<members>rideOneWay</members>
+		<members>ridePickupOptions</members>
+		<members>rideRequestMultiple</members>
+		<members>rideRoundTrip</members>
+		<members>rideTabNavigator</members>
+		<members>rideTripColumn</members>
+		<members>systemAlert</members>
+		<members>upcomingRides</members>
+		<members>upcomingRidesPage</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<version>67.0</version>
+</Package>

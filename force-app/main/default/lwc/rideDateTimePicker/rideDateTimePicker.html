@@ -1,0 +1,63 @@
+<template>
+    <h3 class="section-heading">{labels.selectDay}</h3>
+    <div class="slds-grid slds-wrap slds-gutters">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+            <label class="field-label">{labels.date}</label>
+            <input
+                type="date"
+                class="field-input"
+                value={normalizedDateValue}
+                data-field="date"
+                onchange={handleChange}
+                min={minSelectableDate} />
+        </div>
+    </div>
+
+    <h3 class="section-heading">{labels.selectTime}</h3>
+    <div class="slds-grid slds-wrap slds-gutters">
+
+        <template lwc:if={isRoundTrip}>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                <label class="field-label">{labels.appointmentStart}</label>
+                <select class="field-select"
+                        value={safeStartTimeValue}
+                        data-field="startTime"
+                        onchange={handleChange}>
+                    <option value=""></option>
+                    <template for:each={timeOptions} for:item="time">
+                        <option key={time.value} value={time.value}>{time.label}</option>
+                    </template>
+                </select>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                <label class="field-label">{labels.approximateEnd}</label>
+                <select class="field-select"
+                        value={safeEndTimeValue}
+                        data-field="endTime"
+                        onchange={handleChange}>
+                    <option value=""></option>    
+                <template for:each={filteredEndTimeOptions} for:item="time">
+                    <option key={time.value} value={time.value}>{time.label}</option>
+                </template>
+                </select>
+            </div>
+        </template>
+
+        <template lwc:if={isOneWay}>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                <label class="field-label">{oneWayTimeLabel}</label>
+                <select class="field-select"
+                        value={safeOneWayTimeValue}
+                        data-field={oneWayTimeField}
+                        onchange={handleChange}>
+                    <option value=""></option>
+                    <template for:each={timeOptions} for:item="time">
+                        <option key={time.value} value={time.value}>{time.label}</option>
+                    </template>
+                </select>
+            </div>
+        </template>
+
+    </div>
+</template>

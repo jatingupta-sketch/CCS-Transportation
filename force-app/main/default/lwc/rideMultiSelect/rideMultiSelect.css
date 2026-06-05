@@ -1,0 +1,243 @@
+:host {
+    display: block;
+    position: relative;
+}
+
+.multi-select-wrapper {
+    position: relative;
+}
+
+/* ── Pills row ── */
+.pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px 4px 12px;
+    background: #e8f4fd;
+    border: 1px solid #c9e2f7;
+    border-radius: 16px;
+    font-size: 13px;
+    color: #1a1a1a;
+    line-height: 1.4;
+}
+
+.pill-label {
+    white-space: nowrap;
+}
+
+.pill-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 50%;
+    transition: background 0.15s ease;
+}
+
+.pill-remove:hover {
+    background: #c9e2f7;
+}
+
+.pill-close-icon {
+    --sds-c-icon-color-foreground-default: #706e6b;
+}
+
+.pill-remove:hover .pill-close-icon {
+    --sds-c-icon-color-foreground-default: #c23934;
+}
+
+/* ── Trigger ── */
+.multi-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+}
+
+.multi-select-trigger:hover {
+    border-color: #999999;
+}
+
+.multi-select-trigger.open {
+    border-color: #0070d2;
+    box-shadow: 0 0 0 1px #0070d2;
+}
+
+.trigger-text {
+    color: #1a1a1a;
+}
+
+.trigger-placeholder {
+    color: #706e6b;
+}
+
+.trigger-chevron {
+    --sds-c-icon-color-foreground-default: #706e6b;
+}
+
+/* ── Dropdown ── */
+.dropdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    background: transparent;
+}
+
+.dropdown-panel {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 280px;
+    background: #ffffff;
+    border: 1px solid #c9c9c9;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ── Search bar inside dropdown ── */
+.dropdown-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    background: #fafafa;
+}
+
+.dropdown-options::-webkit-scrollbar-track {
+    background: #f5f5f5;
+}
+
+.dropdown-options::-webkit-scrollbar-thumb {
+    background: #c9c9c9;
+    border-radius: 4px;
+}
+
+.dropdown-options::-webkit-scrollbar-thumb:hover {
+    background: #999999;
+}
+
+
+.search-icon {
+    --sds-c-icon-color-foreground-default: #706e6b;
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: #1a1a1a;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-input::placeholder {
+    color: #706e6b;
+}
+
+/* ── Clear all button ── */
+.clear-all-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 14px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+    color: #0070d2;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.clear-all-btn:hover {
+    background: #f5f5f5;
+}
+
+.clear-all-btn.disabled {
+    color: #c9c9c9;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ── Options list ── */
+/* .dropdown-options {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 220px;
+    padding: 4px 0;
+} */
+
+.dropdown-options {
+    max-height: 180px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+
+.dropdown-option {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #1a1a1a;
+    transition: background 0.1s ease;
+}
+
+.dropdown-option:hover {
+    background: #f5f5f5;
+}
+
+.option-label {
+    display: block;
+}
+
+.dropdown-empty {
+    padding: 24px 14px;
+    text-align: center;
+    color: #706e6b;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+    .pill {
+        font-size: 12px;
+    }
+    .dropdown-panel {
+        max-height: 280px;
+    }
+    .dropdown-options {
+        max-height: 180px;
+    }
+}

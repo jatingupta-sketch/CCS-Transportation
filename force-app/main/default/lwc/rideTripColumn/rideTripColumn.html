@@ -1,0 +1,115 @@
+<template>
+    <div class="trip-card">
+
+        <!-- Header: Heading + Cancel button -->
+        <div class="trip-card-header">
+    <div class="header-left">
+        <h2 class="trip-heading">{heading}</h2>
+
+        <template lwc:if={hasStatusBadge}>
+            <span class={statusBadgeClass}>{statusBadgeLabel}</span>
+        </template>
+    </div>
+
+    <template lwc:if={showCancelButton}>
+        <button class="btn-cancel-leg" type="button" onclick={handleCancelClick}>
+            <lightning-icon icon-name="utility:ban" size="xx-small" class="btn-cancel-icon"></lightning-icon>
+            {labels.cancelRide}
+        </button>
+    </template>
+</div>
+
+        <!-- Pickup Address -->
+        <c-ride-field-display label={labels.pickupAddress} value={tripData.pickupAddress} show-edit-icon={showEditIcons}
+            field-name="pickupAddress" oneditfield={handleEditField}>
+        </c-ride-field-display>
+
+        <!-- Destination -->
+        <c-ride-field-display label={labels.destination} value={tripData.destination} show-edit-icon={showEditIcons}
+            field-name="destination" oneditfield={handleEditField}>
+        </c-ride-field-display>
+
+        <!-- Ride Request Status | Appointment Start/End -->
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-field-display label={labels.rideRequestStatus} value={tripData.rideRequestStatus}
+                    field-name="rideRequestStatus">
+                </c-ride-field-display>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-field-display label={timeLabel} value={timeValue} show-edit-icon={showEditIcons}
+                    field-name="appointmentTime" oneditfield={handleEditField}>
+                </c-ride-field-display>
+            </div>
+        </div>
+
+        <!-- Luggage | Reason -->
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-field-display label={labels.luggageAids} value={tripData.luggageAids}
+                    show-edit-icon={showEditIcons} field-name="luggageAids" oneditfield={handleEditField}>
+                </c-ride-field-display>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-field-display label={labels.reasonForRide} value={tripData.reasonForRide}
+                    show-edit-icon={showEditIcons} field-name="reasonForRide" oneditfield={handleEditField}>
+                </c-ride-field-display>
+            </div>
+        </div>
+
+        <!-- Mandatory Escort -->
+        <c-ride-field-display label={labels.mandatoryEscort} value={tripData.mandatoryEscort}
+            field-name="mandatoryEscort">
+        </c-ride-field-display>
+
+        <!-- Driver info — only when Confirmed/Imminent/Completed -->
+        <template lwc:if={showDriverInfo}>
+
+            <!-- Volunteer Driver -->
+            <div class="driver-row">
+                <span class="field-label-grey">{labels.volunteerDriver}</span>
+                <div class="driver-info">
+                    <template lwc:if={tripData.driverPhoto}>
+                        <img src={tripData.driverPhoto} alt="Driver" class="driver-avatar" />
+                    </template>
+                    <template lwc:if={tripData.volunteerDriver}>
+                        <a href="javascript:void(0)" class="driver-link">{tripData.volunteerDriver}</a>
+                    </template>
+                    <template lwc:if={noDriver}>
+                        <span class="no-driver">&#8212;</span>
+                    </template>
+                </div>
+                <div class="field-underline"></div>
+            </div>
+
+            <!-- Vehicle | License Plate -->
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <c-ride-field-display label={labels.vehicle} value={tripData.vehicle} field-name="vehicle">
+                    </c-ride-field-display>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <c-ride-field-display label={labels.licensePlate} value={tripData.licensePlate}
+                        field-name="licensePlate">
+                    </c-ride-field-display>
+                </div>
+            </div>
+
+            <!-- Personal Items | Mandatory Escort -->
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <c-ride-field-display label={labels.personalItems} value={tripData.personalItems}
+                        field-name="personalItems">
+                    </c-ride-field-display>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <c-ride-field-display label={labels.mandatoryEscort} value={tripData.mandatoryEscort}
+                        field-name="mandatoryEscortBottom">
+                    </c-ride-field-display>
+                </div>
+            </div>
+
+        </template>
+
+    </div>
+</template>

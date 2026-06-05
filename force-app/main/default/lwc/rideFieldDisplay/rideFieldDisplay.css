@@ -1,0 +1,10 @@
+:host{display:block;}
+.field-display{margin-bottom:16px;}
+.field-header{display:flex;align-items:center;justify-content:space-between;}
+.field-label{font-size:12px;font-weight:400;color:#706e6b;line-height:1.4;}
+.edit-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;border-radius:4px;transition:background 0.15s ease;}
+.edit-btn:hover{background:#f3f2f2;}
+.edit-icon{--sds-c-icon-color-foreground-default:#706e6b;}
+.edit-btn:hover .edit-icon{--sds-c-icon-color-foreground-default:#0070d2;}
+.field-value{display:block;font-size:15px;font-weight:500;color:#1a1a1a;line-height:1.5;margin-top:2px;margin-bottom:8px;word-break:break-word;}
+.field-underline{height:1px;background:#e0e0e0;}

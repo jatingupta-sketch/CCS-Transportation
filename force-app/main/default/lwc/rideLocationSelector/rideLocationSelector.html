@@ -1,0 +1,11 @@
+<template>
+    <div class="location-field">
+        <label class="field-label">{fieldLabel}</label>
+        <select class="field-select" value={value} onchange={handleChange}>
+            <option value=""></option>
+            <template for:each={options} for:item="opt">
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+            </template>
+        </select>
+    </div>
+</template>

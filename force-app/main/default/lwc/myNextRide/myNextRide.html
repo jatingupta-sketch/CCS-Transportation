@@ -1,0 +1,82 @@
+<template>
+    <div class="card-container" onclick={handleCardClick}>
+
+        <h2 class="card-title">{labels.myNextRideRequest}</h2>
+
+        <!-- Action Buttons -->
+        <div class="card-actions">
+            <template lwc:if={showEditButton}>
+                <button class="btn-action btn-outline" onclick={handleEdit}>
+                    <lightning-icon icon-name="utility:edit" size="xx-small" class="btn-icon-dark"></lightning-icon>
+                    {labels.editRide}
+                </button>
+            </template>
+            <template lwc:if={showCancelButton}>
+                <button class="btn-action btn-outline" onclick={handleCancel}>
+                    <lightning-icon icon-name="utility:ban" size="xx-small" class="btn-icon-dark"></lightning-icon>
+                    {labels.cancelRide}
+                </button>
+            </template>
+        </div>
+
+        <!-- Row 1: Volunteer Driver | Appointment Start | Pick-up Address -->
+        <div class="slds-grid slds-wrap slds-gutters field-row">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                <div class="field-block">
+                    <span class="field-label">{labels.volunteerDriver}</span>
+                    <div class="driver-info">
+                        <template lwc:if={rideData.driverPhoto}>
+                            <img src={rideData.driverPhoto} alt="Driver" class="driver-avatar" />
+                        </template>
+                        <template lwc:if={rideData.volunteerDriver}>
+                            <a href="javascript:void(0)" class="driver-link">{rideData.volunteerDriver}</a>
+                        </template>
+                        <template lwc:if={noDriver}>
+                            <span class="field-value">&#8212;</span>
+                        </template>
+                    </div>
+                    <div class="field-underline"></div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                <div class="field-block">
+                    <span class="field-label">{labels.appointmentStart}</span>
+                    <span class="field-value">{rideData.appointmentStart}</span>
+                    <div class="field-underline"></div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                <div class="field-block">
+                    <span class="field-label">{labels.pickupAddress}</span>
+                    <span class="field-value">{rideData.pickupAddress}</span>
+                    <div class="field-underline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: Ride Request Status | Approximate End | Destination -->
+        <div class="slds-grid slds-wrap slds-gutters field-row">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                <div class="field-block">
+                    <span class="field-label">{labels.rideRequestStatus}</span>
+                    <span class="field-value">{rideData.rideRequestStatus}</span>
+                    <div class="field-underline"></div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                <div class="field-block">
+                    <span class="field-label">{labels.approximateEnd}</span>
+                    <span class="field-value">{rideData.approximateEnd}</span>
+                    <div class="field-underline"></div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                <div class="field-block">
+                    <span class="field-label">{labels.destination}</span>
+                    <span class="field-value">{rideData.destination}</span>
+                    <div class="field-underline"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

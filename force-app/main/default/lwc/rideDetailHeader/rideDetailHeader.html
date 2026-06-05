@@ -1,0 +1,41 @@
+<template>
+    <div class="header-container">
+        <div class="slds-grid slds-wrap slds-grid_vertical-align-start">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 wo-info">
+                <div class="wo-icon-row">
+                    <div class="wo-icon">
+                        <lightning-icon icon-name="standard:service_appointment" size="medium"></lightning-icon>
+                    </div>
+                    <div class="wo-text">
+                        <span class="wo-label">{labels.workOrder}</span>
+                        <h1 class="wo-number">{workOrderNumber} – {workOrderDate}</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 action-buttons">
+                <!-- <template lwc:if={showCancelButton}>
+                    <button class="btn-action btn-outline" onclick={handleCancel}>
+                        <lightning-icon icon-name="utility:ban" size="xx-small" class="btn-icon-dark"></lightning-icon>
+                        {labels.cancelRide}
+                    </button>
+                </template> -->
+                <template lwc:if={showDuplicateButton}>
+                    <button class="btn-action btn-outline" onclick={handleDuplicate}>
+                        <lightning-icon icon-name="utility:copy" size="xx-small" class="btn-icon-dark"></lightning-icon>
+                        {labels.duplicateRide}
+                    </button>
+                </template>
+                <template lwc:if={showEditButton}>
+                    <button class="btn-action btn-solid" onclick={handleEdit}>
+                        {labels.editRide}
+                    </button>
+                </template>
+            </div>
+        </div>
+        <template lwc:if={showContactMessage}>
+            <p class="contact-message">
+                {labels.contactMessage} <a href="javascript:void(0)" class="contact-link">{labels.contactSpecialists}</a>.
+            </p>
+        </template>
+    </div>
+</template>

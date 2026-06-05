@@ -1,0 +1,57 @@
+<template>
+    <div class="tab-content">
+        <!-- Location Row: SLDS 12-col grid, 50/50 on medium+ -->
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-location-selector
+                    field-label={labels.pickupLocation}
+                    field-id="pickup"
+                    options={locationOptions}
+                    value={pickup}
+                    onlocationchange={handleLocationChange}>
+                </c-ride-location-selector>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-location-selector
+                    field-label={labels.destination}
+                    field-id="destination"
+                    options={locationOptions}
+                    value={destination}
+                    onlocationchange={handleLocationChange}>
+                </c-ride-location-selector>
+            </div>
+        </div>
+
+        <!-- Help Text -->
+        <p class="help-text">
+            {labels.cantFindAddress} <a href="javascript:void(0)">{labels.contactUs}</a> {labels.contactUsRegister}
+        </p>
+
+        <!-- Date & Time -->
+        <c-ride-date-time-picker
+            mode="oneWay"
+            labels={labels}
+            time-options={timeOptions}
+            date-value={dateValue}
+            end-time-value={endTimeValue}
+            ondatetimechange={handleDateTimeChange}>
+        </c-ride-date-time-picker>
+
+        <!-- Pickup Options -->
+        <c-ride-pickup-options
+            section-label={labels.pickupOptions}
+            labels={labels}
+            personal-item-options={personalItemOptions}
+            booking-purpose-options={bookingPurposeOptions}
+            personal-item-value={personalItem}
+            selected-booking-purposes={selectedBookingPurposes}
+            onoptionchange={handleOptionChange}>
+        </c-ride-pickup-options>
+
+        <!-- Buttons -->
+        <div class="button-row">
+            <button class="btn btn-cancel" onclick={handleCancel}>{labels.cancel}</button>
+            <button class="btn btn-confirm" onclick={handleConfirm}>{labels.confirmRideRequest}</button>
+        </div>
+    </div>
+</template>

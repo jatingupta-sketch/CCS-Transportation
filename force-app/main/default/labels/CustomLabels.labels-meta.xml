@@ -1,0 +1,1270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>ride_RequestRide</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Main title (legacy)</shortDescription>
+        <value>Request Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_OneWay</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tab label (legacy)</shortDescription>
+        <value>One-Way</value>
+    </labels>
+    <labels>
+        <fullName>ride_RoundTrip</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tab label (legacy)</shortDescription>
+        <value>Round-Trip</value>
+    </labels>
+    <labels>
+        <fullName>ride_RequestMultiple</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tab label (legacy)</shortDescription>
+        <value>Request Multiple</value>
+    </labels>
+    <labels>
+        <fullName>ride_PickupLocation</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Pick-up Location</value>
+    </labels>
+    <labels>
+        <fullName>ride_Destination</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Destination</value>
+    </labels>
+    <labels>
+        <fullName>ride_CantFindAddress</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text</shortDescription>
+        <value>Can&apos;t find your address?</value>
+    </labels>
+    <labels>
+        <fullName>ride_ContactUsRegister</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text</shortDescription>
+        <value>to register a new location.</value>
+    </labels>
+    <labels>
+        <fullName>ride_SelectDay</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section heading</shortDescription>
+        <value>Select Day</value>
+    </labels>
+    <labels>
+        <fullName>ride_Date</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Date</value>
+    </labels>
+    <labels>
+        <fullName>ride_SelectTime</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section heading</shortDescription>
+        <value>Select Time</value>
+    </labels>
+    <labels>
+        <fullName>ride_AppointmentStart</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Appointment Start Time</value>
+    </labels>
+    <labels>
+        <fullName>ride_ApproximateEnd</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Approximate End Time</value>
+    </labels>
+    <labels>
+        <fullName>ride_PickupOptions</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section heading</shortDescription>
+        <value>Pickup Options</value>
+    </labels>
+    <labels>
+        <fullName>ride_ReturnOptions</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section heading</shortDescription>
+        <value>Return Options</value>
+    </labels>
+    <labels>
+        <fullName>ride_PersonalItems</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sub-heading</shortDescription>
+        <value>Personal Items or Mobility Aids</value>
+    </labels>
+    <labels>
+        <fullName>ride_Passengers</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sub-heading</shortDescription>
+        <value>Passengers</value>
+    </labels>
+    <labels>
+        <fullName>ride_EscortMessage</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Message</shortDescription>
+        <value>If you require an escort for this ride,</value>
+    </labels>
+    <labels>
+        <fullName>ride_ContactUs</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Link text</shortDescription>
+        <value>contact us</value>
+    </labels>
+    <labels>
+        <fullName>ride_ToCompleteRequest</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Message</shortDescription>
+        <value>to complete this request.</value>
+    </labels>
+    <labels>
+        <fullName>ride_Myself</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Default passenger</shortDescription>
+        <value>Myself</value>
+    </labels>
+    <labels>
+        <fullName>ride_BookingPurposes</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sub-heading</shortDescription>
+        <value>Booking Purposes</value>
+    </labels>
+    <labels>
+        <fullName>ride_ShiftToSelect</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help text</shortDescription>
+        <value>Hold &quot;Shift&quot; to select multiple reasons for booking this ride.</value>
+    </labels>
+    <labels>
+        <fullName>ride_SelectionPlaceholder</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Placeholder</shortDescription>
+        <value>Selection...</value>
+    </labels>
+    <labels>
+        <fullName>ride_SameAsOutbound</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toggle label</shortDescription>
+        <value>Same as Outbound</value>
+    </labels>
+    <labels>
+        <fullName>ride_Cancel</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Button</shortDescription>
+        <value>Cancel</value>
+    </labels>
+    <labels>
+        <fullName>ride_ConfirmRideRequest</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Button</shortDescription>
+        <value>Confirm Ride Request</value>
+    </labels>
+    <labels>
+        <fullName>ride_ConfirmAllRequests</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Button</shortDescription>
+        <value>Confirm All Requests</value>
+    </labels>
+    <labels>
+        <fullName>ride_AddRequest</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Button</shortDescription>
+        <value>Add Request</value>
+    </labels>
+    <labels>
+        <fullName>ride_ThisIsRoundTrip</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toggle label</shortDescription>
+        <value>This is round-trip</value>
+    </labels>
+    <labels>
+        <fullName>ride_RoundTripHeader</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header</shortDescription>
+        <value>Round-Trip</value>
+    </labels>
+    <labels>
+        <fullName>ride_PickUpHeader</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header</shortDescription>
+        <value>Pick-up</value>
+    </labels>
+    <labels>
+        <fullName>ride_DestinationHeader</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header</shortDescription>
+        <value>Destination</value>
+    </labels>
+    <labels>
+        <fullName>ride_DateHeader</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header</shortDescription>
+        <value>Date</value>
+    </labels>
+    <labels>
+        <fullName>ride_StartHeader</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header</shortDescription>
+        <value>Start</value>
+    </labels>
+    <labels>
+        <fullName>ride_EndHeader</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header</shortDescription>
+        <value>End</value>
+    </labels>
+    <labels>
+        <fullName>ride_UpcomingRides</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Page title</shortDescription>
+        <value>Upcoming Rides</value>
+    </labels>
+    <labels>
+        <fullName>ride_ViewMobileList</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toggle button</shortDescription>
+        <value>View Mobile List</value>
+    </labels>
+    <labels>
+        <fullName>ride_ViewTable</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toggle button</shortDescription>
+        <value>View Table</value>
+    </labels>
+    <labels>
+        <fullName>ride_PickupTime</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header</shortDescription>
+        <value>Pick-up Time</value>
+    </labels>
+    <labels>
+        <fullName>ride_PickupAddress</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header / field label</shortDescription>
+        <value>Pick-up Address</value>
+    </labels>
+    <labels>
+        <fullName>ride_Status</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>ride_VolunteerDriver</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column header / field label</shortDescription>
+        <value>Volunteer Driver</value>
+    </labels>
+    <labels>
+        <fullName>ride_EditRide</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Action button</shortDescription>
+        <value>Edit Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_CancelRide</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Action button</shortDescription>
+        <value>Cancel Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_DuplicateRide</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Action button</shortDescription>
+        <value>Duplicate Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_NoUpcomingRides</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Empty state message</shortDescription>
+        <value>No upcoming rides found.</value>
+    </labels>
+    <labels>
+        <fullName>ride_ActionsFor</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Accessibility text</shortDescription>
+        <value>Actions for ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_BackToUpcoming</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Navigation link</shortDescription>
+        <value>Back to Upcoming Rides</value>
+    </labels>
+    <labels>
+        <fullName>ride_OutgoingTrip</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section heading</shortDescription>
+        <value>Outgoing Trip</value>
+    </labels>
+    <labels>
+        <fullName>ride_ReturnTrip</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section heading</shortDescription>
+        <value>Return Trip</value>
+    </labels>
+    <labels>
+        <fullName>ride_WorkOrder</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Label</shortDescription>
+        <value>Work Order</value>
+    </labels>
+    <labels>
+        <fullName>ride_ViewConfirmed</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Status action button (legacy)</shortDescription>
+        <value>View Confirmed</value>
+    </labels>
+    <labels>
+        <fullName>ride_ViewImminent</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Status action button (legacy)</shortDescription>
+        <value>View Imminent Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_ViewComplete</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Status action button (legacy)</shortDescription>
+        <value>View Complete Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_ContactMessage</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Contact message</shortDescription>
+        <value>To make changes to this ride,</value>
+    </labels>
+    <labels>
+        <fullName>ride_ContactSpecialists</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Contact link</shortDescription>
+        <value>contact our transportation specialists</value>
+    </labels>
+    <labels>
+        <fullName>ride_RideRequestStatus</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Ride Request Status</value>
+    </labels>
+    <labels>
+        <fullName>ride_LuggageAids</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Luggage / Aids</value>
+    </labels>
+    <labels>
+        <fullName>ride_ReasonForRide</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Reason for Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_MandatoryEscort</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Mandatory escort traveling</value>
+    </labels>
+    <labels>
+        <fullName>ride_Vehicle</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Vehicle</value>
+    </labels>
+    <labels>
+        <fullName>ride_LicensePlate</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>License Plate</value>
+    </labels>
+    <labels>
+        <fullName>ride_SystemAlert</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alert banner heading</shortDescription>
+        <value>System Alert</value>
+    </labels>
+    <labels>
+        <fullName>ride_MyNextRideRequest</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Card title</shortDescription>
+        <value>My Next Ride Request</value>
+    </labels>
+    <labels>
+        <fullName>ride_UpcomingRideRequests</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section heading</shortDescription>
+        <value>Upcoming Ride Requests</value>
+    </labels>
+    <labels>
+        <fullName>ride_ViewEmptyState</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toggle button</shortDescription>
+        <value>View Empty State</value>
+    </labels>
+    <labels>
+        <fullName>ride_NoNextRide</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Empty card message</shortDescription>
+        <value>No upcoming ride requests.</value>
+    </labels>
+    <labels>
+        <fullName>ride_NoUpcomingRequests</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Empty state message</shortDescription>
+        <value>No upcoming ride requests to display.</value>
+    </labels>
+    <labels>
+        <fullName>ride_MyProfile</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Page title</shortDescription>
+        <value>My Profile</value>
+    </labels>
+    <labels>
+        <fullName>ride_AccountProfile</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section heading</shortDescription>
+        <value>Account Profile</value>
+    </labels>
+    <labels>
+        <fullName>ride_AccountProfileDesc</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section description</shortDescription>
+        <value>Your account profile gives you access to additional information about you and your rides.</value>
+    </labels>
+    <labels>
+        <fullName>ride_Email</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Email</value>
+    </labels>
+    <labels>
+        <fullName>ride_PhoneNumber</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Phone Number</value>
+    </labels>
+    <labels>
+        <fullName>ride_Address</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Address</value>
+    </labels>
+    <labels>
+        <fullName>ride_PatientProfile</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section heading</shortDescription>
+        <value>Patient Profile</value>
+    </labels>
+    <labels>
+        <fullName>ride_PatientProfileDesc</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section description</shortDescription>
+        <value>Your patient profile gives access to important information related to ride bookings.</value>
+    </labels>
+    <labels>
+        <fullName>ride_Name</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Name</value>
+    </labels>
+    <labels>
+        <fullName>ride_MandatoryEscortRequired</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Mandatory Escort Required</value>
+    </labels>
+    <labels>
+        <fullName>ride_MobilityAids</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Mobility Aids</value>
+    </labels>
+    <labels>
+        <fullName>ride_ApprovedLocations</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Approved Locations</value>
+    </labels>
+    <labels>
+        <fullName>ride_NeedChanges</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CTA text</shortDescription>
+        <value>Need to make changes to this information?</value>
+    </labels>
+    <labels>
+        <fullName>ride_ContactSpecialistsShort</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CTA link</shortDescription>
+        <value>Contact our specialists.</value>
+    </labels>
+    <labels>
+        <fullName>ride_EditProfile</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Edit profile button</shortDescription>
+        <value>Edit</value>
+    </labels>
+    <labels>
+        <fullName>ride_Save</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Save button</shortDescription>
+        <value>Save</value>
+    </labels>
+    <labels>
+        <fullName>ride_PrimaryContactNumber</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Primary Contact Number</value>
+    </labels>
+    <labels>
+        <fullName>ride_ContactType</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Contact Type</value>
+    </labels>
+    <labels>
+        <fullName>ride_AlternateContactNumber</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Alternate Contact Number</value>
+    </labels>
+    <labels>
+        <fullName>ride_PermissionVoicemail</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Permission to leave voicemail</value>
+    </labels>
+    <labels>
+        <fullName>ride_PrimaryPickupAddress</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Primary Pick-up Address</value>
+    </labels>
+    <labels>
+        <fullName>ride_PreferredLanguage</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Preferred Language</value>
+    </labels>
+    <labels>
+        <fullName>ride_EmergencyContact</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Emergency Contact</value>
+    </labels>
+    <labels>
+        <fullName>ride_RelationshipToClient</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Relationship to Client</value>
+    </labels>
+    <labels>
+        <fullName>ride_AccessibilityNeeds</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Accessibility Needs</value>
+    </labels>
+    <labels>
+        <fullName>ride_ExcludeVehicleTypes</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field label</shortDescription>
+        <value>Exclude Vehicle Types</value>
+    </labels>
+    <labels>
+        <fullName>ride_ProfileUpdated</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast message</shortDescription>
+        <value>Profile updated successfully</value>
+    </labels>
+    <labels>
+        <fullName>ride_UnsavedChanges</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Confirm dialog</shortDescription>
+        <value>You have unsaved changes. Are you sure you want to cancel?</value>
+    </labels>
+    <labels>
+        <fullName>ride_ValidationError</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation toast</shortDescription>
+        <value>Please fix the errors before saving.</value>
+    </labels>
+    <labels>
+        <fullName>ride_RequestARide</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Page title for new single-page redesign</shortDescription>
+        <value>Request a Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_AddAnotherRide</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add card button</shortDescription>
+        <value>Add Another Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_ConfirmingRides</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Spinner text</shortDescription>
+        <value>Creating your rides...</value>
+    </labels>
+    <labels>
+        <fullName>ride_RidesCreatedSuccess</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Success toast</shortDescription>
+        <value>Rides created successfully!</value>
+    </labels>
+    <labels>
+        <fullName>ride_ValidationErrors</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation toast</shortDescription>
+        <value>Please fix the errors before saving.</value>
+    </labels>
+    <labels>
+        <fullName>ride_DeleteRide</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Delete confirmation</shortDescription>
+        <value>Delete this ride?</value>
+    </labels>
+    <labels>
+        <fullName>ride_Yes</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Confirmation button</shortDescription>
+        <value>Yes</value>
+    </labels>
+    <labels>
+        <fullName>ride_No</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cancel button</shortDescription>
+        <value>No</value>
+    </labels>
+    <labels>
+        <fullName>ride_RidePrefix</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Card title prefix (Ride 1, Ride 2)</shortDescription>
+        <value>Ride</value>
+    </labels>
+    <labels>
+        <fullName>ride_ClearAll</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Multi-select clear button</shortDescription>
+        <value>Clear all</value>
+    </labels>
+    <labels>
+        <fullName>ride_SearchPlaceholder</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Search input placeholder</shortDescription>
+        <value>Search...</value>
+    </labels>
+    <labels>
+        <fullName>ride_NoMatches</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Empty search state</shortDescription>
+        <value>No matches found</value>
+    </labels>
+    <labels>
+        <fullName>ride_SelectPlaceholder</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Multi-select trigger placeholder</shortDescription>
+        <value>Select...</value>
+    </labels>
+    <labels>
+        <fullName>ride_ClearAllRequests</fullName>
+        <categories>RequestRide</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Clear all rides button</shortDescription>
+        <value>Clear All Requests</value>
+    </labels>
+    <labels>
+        <fullName>ride_ConfirmTitle</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Modal title</shortDescription>
+        <value>Confirm Your Ride Requests</value>
+    </labels>
+    <labels>
+        <fullName>ride_MakeChanges</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Secondary button</shortDescription>
+        <value>Make Changes</value>
+    </labels>
+    <labels>
+        <fullName>ride_Confirm</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Confirm button</shortDescription>
+        <value>Confirm</value>
+    </labels>
+    <labels>
+        <fullName>ride_Saving</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Saving state</shortDescription>
+        <value>Saving...</value>
+    </labels>
+    <labels>
+        <fullName>ride_AppointmentTime</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>One-way time label</shortDescription>
+        <value>Appointment Time</value>
+    </labels>
+    <labels>
+        <fullName>ride_StartTime</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Round-trip start time</shortDescription>
+        <value>Start Time</value>
+    </labels>
+    <labels>
+        <fullName>ride_EndTime</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Round-trip end time</shortDescription>
+        <value>End Time</value>
+    </labels>
+    <labels>
+        <fullName>ride_OneWayBadge</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>One-way badge</shortDescription>
+        <value>One Way</value>
+    </labels>
+    <labels>
+        <fullName>ride_RoundTripBadge</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Round-trip badge</shortDescription>
+        <value>Round Trip</value>
+    </labels>
+    <labels>
+        <fullName>ride_RideCreatedToast</fullName>
+        <categories>Ride</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast after save</shortDescription>
+        <value>Your ride requests have been created.</value>
+    </labels>
+    <labels>
+        <fullName>Testing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Testing</shortDescription>
+        <value>Testing</value>
+    </labels>
+    <labels>
+        <fullName>fsc_AccessLevel</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AccessLevel</shortDescription>
+        <value>Access Level</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Back</fullName>
+        <categories>Buttons,Filters,Title</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Back</shortDescription>
+        <value>Back</value>
+    </labels>
+    <labels>
+        <fullName>fsc_ButtonIsNotSupportedMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ButtonIsNotSupportedMessage</shortDescription>
+        <value>Following buttons are note supported:</value>
+    </labels>
+    <labels>
+        <fullName>fsc_ConditionLogicHelpText</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ConditionLogicHelpText</shortDescription>
+        <value>Use parentheses, AND, OR, and NOT to customize the logic. For example, if you enter “(1 AND 2 AND 3) OR 4”, the flow evaluates whether the first three conditions are true or only the fourth condition is true.</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Delete</fullName>
+        <categories>labels, buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Delete</shortDescription>
+        <value>Delete</value>
+    </labels>
+    <labels>
+        <fullName>fsc_FieldIsNotSupportedMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FieldIsNotSupportedMessage</shortDescription>
+        <value>Following fields are not supported:</value>
+    </labels>
+    <labels>
+        <fullName>fsc_FieldTypeNotSuportedMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>fsc_FieldTypeNotSuportedMessage</shortDescription>
+        <value>You provided an unsupported value for the DataTypeFilter input on Object and Field Picker. Currently the only supported value is ’picklist’</value>
+    </labels>
+    <labels>
+        <fullName>fsc_For</fullName>
+        <categories>Buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>For</shortDescription>
+        <value>For</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Key_Label</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Key Label</shortDescription>
+        <value>Key</value>
+    </labels>
+    <labels>
+        <fullName>fsc_LackingPermissions</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LackingPermissions</shortDescription>
+        <value>You don\&apos;t have the proper permissions for ths action</value>
+    </labels>
+    <labels>
+        <fullName>fsc_ManagerEmptyMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ManagerEmptyMessage</shortDescription>
+        <value>&quot;Manager APEX Class&quot; can not be empty</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Manual_Reference_Allowed</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>ComboBox Placeholder Txxt</shortDescription>
+        <value>Manual reference allowed</value>
+    </labels>
+    <labels>
+        <fullName>fsc_MultipleGroupsForRole</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MultipleGroupsForRole</shortDescription>
+        <value>There are multiple groups for that role</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Name</fullName>
+        <categories>quicklinks, Labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Name</shortDescription>
+        <value>Name</value>
+    </labels>
+    <labels>
+        <fullName>fsc_NonePicklistValueLabel</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NonePicklistValueLabel</shortDescription>
+        <value>-- None --</value>
+    </labels>
+    <labels>
+        <fullName>fsc_OWDReadWrite</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OWDReadWrite</shortDescription>
+        <value>Sharing Settings must be private or public read/write to enable manual sharing</value>
+    </labels>
+    <labels>
+        <fullName>fsc_OwnerAdminModify</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OwnerAdminModify</shortDescription>
+        <value>Only the record owner or administrators can modify permissions</value>
+    </labels>
+    <labels>
+        <fullName>fsc_PublicGroups</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PublicGroups</shortDescription>
+        <value>Public Groups</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Queues</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Queues</shortDescription>
+        <value>Queues</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Read</fullName>
+        <categories>labels, buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Read</shortDescription>
+        <value>Read</value>
+    </labels>
+    <labels>
+        <fullName>fsc_ReadWrite</fullName>
+        <categories>labels, buttons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ReadWrite</shortDescription>
+        <value>Read / Write</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Reason</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason</shortDescription>
+        <value>Reason</value>
+    </labels>
+    <labels>
+        <fullName>fsc_RelatedUsers</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RelatedUsers</shortDescription>
+        <value>Related Users</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Roles</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Roles</shortDescription>
+        <value>Roles</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Search</fullName>
+        <categories>Actions,Buttons,quicklinks</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Search in</shortDescription>
+        <value>Search in</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SearchFor</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SearchFor</shortDescription>
+        <value>For</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SetAccessLevel</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SetAccessLevel</shortDescription>
+        <value>Set Access Level</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SupportedAddCapabilitiesEmptyMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SupportedAddCapabilitiesEmptyMessage</shortDescription>
+        <value>&quot;Add Capabilities&quot; can not be empty</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SupportedButtonsEmptyMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SupportedButtonsEmptyMessage</shortDescription>
+        <value>&quot;Supported Buttons&quot; can not be empty</value>
+    </labels>
+    <labels>
+        <fullName>fsc_SupportedEditCapabilitiesEmptyMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SupportedEditCapabilitiesEmptyMessage</shortDescription>
+        <value>&quot;Edit Capabilities&quot; can not be empty</value>
+    </labels>
+    <labels>
+        <fullName>fsc_TooManyResultsMessage</fullName>
+        <categories>messages</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TooManyResultsMessage</shortDescription>
+        <value>Your search found more than 200 results.  Keep typing to make it more specific</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Type</fullName>
+        <categories>Buttons,Filters,Title</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Type</shortDescription>
+        <value>Type</value>
+    </labels>
+    <labels>
+        <fullName>fsc_UserOrGroup</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UserOrGroup</shortDescription>
+        <value>User Or Group</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Users</fullName>
+        <categories>labels</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Users</shortDescription>
+        <value>Users</value>
+    </labels>
+    <labels>
+        <fullName>fsc_Value_Label</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Value Label</shortDescription>
+        <value>Value</value>
+    </labels>
+    <labels>
+        <fullName>ride_BackToRides</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Back to Rides</shortDescription>
+        <value>Back to Rides</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,77 @@
+<template>
+    <div class="tab-content">
+        <!-- Location Row: SLDS 50/50 -->
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-location-selector
+                    field-label={labels.pickupLocation}
+                    field-id="pickup"
+                    options={locationOptions}
+                    value={pickup}
+                    onlocationchange={handleLocationChange}>
+                </c-ride-location-selector>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-location-selector
+                    field-label={labels.destination}
+                    field-id="destination"
+                    options={locationOptions}
+                    value={destination}
+                    onlocationchange={handleLocationChange}>
+                </c-ride-location-selector>
+            </div>
+        </div>
+
+        <!-- Help Text -->
+        <p class="help-text">
+            {labels.cantFindAddress} <a href="javascript:void(0)">{labels.contactUs}</a> {labels.contactUsRegister}
+        </p>
+
+        <!-- Date & Time -->
+        <c-ride-date-time-picker
+            mode="roundTrip"
+            labels={labels}
+            time-options={timeOptions}
+            date-value={dateValue}
+            start-time-value={startTimeValue}
+            end-time-value={endTimeValue}
+            ondatetimechange={handleDateTimeChange}>
+        </c-ride-date-time-picker>
+
+        <!-- Two-Column: Pickup Options + Return Options (SLDS 50/50) -->
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-pickup-options
+                    section-label={labels.pickupOptions}
+                    labels={labels}
+                    personal-item-options={personalItemOptions}
+                    booking-purpose-options={bookingPurposeOptions}
+                    personal-item-value={pickupPersonalItem}
+                    selected-booking-purposes={pickupBooking}
+                    onoptionchange={handlePickupOptionChange}>
+                </c-ride-pickup-options>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <c-ride-pickup-options
+                    section-label={labels.returnOptions}
+                    labels={labels}
+                    personal-item-options={personalItemOptions}
+                    booking-purpose-options={bookingPurposeOptions}
+                    personal-item-value={returnPersonalItem}
+                    selected-booking-purposes={returnBooking}
+                    show-same-as-outbound
+                    same-as-outbound={sameAsOutbound}
+                    disabled={sameAsOutbound}
+                    onsameoutboundchange={handleSameOutboundChange}
+                    onoptionchange={handleReturnOptionChange}>
+                </c-ride-pickup-options>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-row">
+            <button class="btn btn-cancel" onclick={handleCancel}>{labels.cancel}</button>
+            <button class="btn btn-confirm" onclick={handleConfirm}>{labels.confirmRideRequest}</button>
+        </div>
+    </div>
+</template>

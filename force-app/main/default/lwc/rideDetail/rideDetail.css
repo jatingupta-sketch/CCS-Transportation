@@ -1,0 +1,25 @@
+:host { display: block; }
+
+.detail-container {
+    padding: 24px 32px 40px;
+    background: #ffffff;
+    margin: 0 auto;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: #0070d2;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+.back-link:hover { text-decoration: underline; color: #005fb2; }
+.back-icon { --sds-c-icon-color-foreground-default: #0070d2; }
+
+.trip-body { margin-top: 24px; }
+
+@media (max-width: 767px) {
+    .detail-container { padding: 16px; }
+}

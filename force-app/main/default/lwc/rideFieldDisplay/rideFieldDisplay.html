@@ -1,0 +1,14 @@
+<template>
+    <div class="field-display">
+        <div class="field-header">
+            <span class="field-label">{label}</span>
+            <template lwc:if={showEditIcon}>
+                <button class="edit-btn" title="Edit" onclick={handleEdit}>
+                    <lightning-icon icon-name="utility:edit" size="xx-small" class="edit-icon"></lightning-icon>
+                </button>
+            </template>
+        </div>
+        <span class="field-value">{displayValue}</span>
+        <div class="field-underline"></div>
+    </div>
+</template>

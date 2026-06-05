@@ -1,0 +1,348 @@
+/* ═══════════════════════════════════════════
+   HOST — stretch to full page width
+   ═══════════════════════════════════════════ */
+:host {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* ═══════════════════════════════════════════
+   CONTAINER
+   ═══════════════════════════════════════════ */
+.container {
+    padding: 1.5rem;
+    background: #ffffff;
+    border-radius: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════
+   TOP ACTION — Request Ride
+   ═══════════════════════════════════════════ */
+.top-action {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.btn-request {
+    --sds-c-button-brand-color-background: #1B2A4A;
+    --sds-c-button-brand-color-border: #1B2A4A;
+    --sds-c-button-brand-color-background-hover: #2D3F5E;
+    --sds-c-button-brand-color-border-hover: #2D3F5E;
+    --slds-c-button-radius-border: 2rem;
+}
+
+/* ═══════════════════════════════════════════
+   TITLE ROW
+   ═══════════════════════════════════════════ */
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #080707;
+    margin: 0;
+}
+
+.btn-mobile {
+    --slds-c-button-radius-border: 2rem;
+    --sds-c-button-text-color: #7c3aed;
+    --sds-c-button-text-color-hover: #6d28d9;
+    --sds-c-button-color-border: #7c3aed;
+    --sds-c-button-color-border-hover: #6d28d9;
+    --sds-c-button-color-background: transparent;
+    --sds-c-button-color-background-hover: #f5f0ff;
+}
+
+/* ═══════════════════════════════════════════
+   ███  TABLE VIEW
+   ═══════════════════════════════════════════ */
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.rides-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* ── Header ─────────────────────────────── */
+.sortable-th {
+    position: relative;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid #dddbda;
+    border-right: 1px solid #c9c7c5;
+    background: #fafaf9;
+    user-select: none;
+}
+
+.sortable-th:hover {
+    background: #f3f2f2;
+}
+
+.sortable-th:last-of-type {
+    border-right: none;
+}
+
+.th-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: calc(100% - 8px);
+    cursor: pointer;
+}
+
+.th-label {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: #3e3e3c;
+}
+
+.sort-icon {
+    --sds-c-icon-color-foreground-default: #706e6b;
+    flex-shrink: 0;
+}
+
+.action-th {
+    width: 56px;
+    min-width: 56px;
+    background: #fafaf9;
+    border-bottom: 2px solid #dddbda;
+}
+
+/* ── Resize handle ──────────────────────── */
+.resize-handle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    cursor: col-resize;
+    z-index: 2;
+    background: transparent;
+    transition: background-color 0.15s ease;
+}
+
+.resize-handle:hover,
+.resize-handle:active {
+    background-color: #0070d2;
+}
+
+/* ── Body rows ──────────────────────────── */
+.ride-row td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 0.875rem;
+    color: #3e3e3c;
+    vertical-align: middle;
+}
+
+.ride-row:hover {
+    background-color: #f3f2f2;
+}
+
+.ride-row td .slds-truncate {
+    max-width: 100%;
+}
+
+/* ── Denied row ─────────────────────────── */
+.denied-row,
+.denied-row:hover {
+    background-color: #FFF8E1 !important;
+}
+
+/* ── Cancelled row ──────────────────────── */
+.cancelled-row {
+    background-color: #f8f8f8;
+}
+
+.cancelled-row:hover {
+    background-color: #f0f0f0 !important;
+}
+
+/* ── Pick-up Time link ──────────────────── */
+.pickup-link {
+    color: #0070d2;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.pickup-link:hover {
+    text-decoration: underline;
+    color: #005fb2;
+}
+
+/* ── Action column ──────────────────────── */
+.cell-action {
+    text-align: center;
+    width: 56px;
+    min-width: 56px;
+}
+
+/* ═══════════════════════════════════════════
+   STATUS BADGES (shared by both views)
+   ═══════════════════════════════════════════ */
+.status-badge {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-denied {
+    color: #c23934;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-confirmed {
+    color: #3e3e3c;
+}
+
+.status-pending {
+    color: #3e3e3c;
+}
+
+.status-cancelled {
+    color: #706e6b;
+    font-style: italic;
+}
+
+/* ═══════════════════════════════════════════
+   ███  MOBILE CARD VIEW
+   ═══════════════════════════════════════════ */
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* ── Individual card ────────────────────── */
+.ride-card {
+    border: 1px solid #dddbda;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.15s ease;
+}
+
+.ride-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Denied card — yellow left border + background */
+.ride-card_denied {
+    border-left: 4px solid #f5a623;
+    background-color: #FFF8E1;
+}
+
+/* Cancelled card — grey tint */
+.ride-card_cancelled {
+    border-left: 4px solid #b0adab;
+    background-color: #f8f8f8;
+    opacity: 0.85;
+}
+
+/* ── Card header (pickup time + actions) ── */
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #f3f2f2;
+    background: #fafaf9;
+}
+
+.card-pickup-link {
+    color: #0070d2;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.card-pickup-link:hover {
+    text-decoration: underline;
+    color: #005fb2;
+}
+
+/* ── Card body (label-value pairs) ──────── */
+.card-body {
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.card-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.card-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #706e6b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.card-value {
+    font-size: 0.875rem;
+    color: #3e3e3c;
+    word-break: break-word;
+}
+
+/* ═══════════════════════════════════════════
+   EMPTY STATE
+   ═══════════════════════════════════════════ */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    color: #706e6b;
+}
+
+.empty-text {
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — ≤ 768px
+   ═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .title-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .page-title {
+        font-size: 1.375rem;
+    }
+
+    .rides-table {
+        font-size: 0.8125rem;
+    }
+
+    .ride-row td {
+        padding: 0.5rem 0.5rem;
+    }
+}

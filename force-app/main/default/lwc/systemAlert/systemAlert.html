@@ -1,0 +1,11 @@
+<template>
+    <template lwc:if={isVisible}>
+        <div class="alert-container">
+            <div class="alert-content">
+                <h2 class="alert-heading">{labels.systemAlert}</h2>
+                <p class="alert-message">{message}</p>
+            </div>
+            <button class="alert-close" onclick={handleDismiss} aria-label="Dismiss alert">&times;</button>
+        </div>
+    </template>
+</template>

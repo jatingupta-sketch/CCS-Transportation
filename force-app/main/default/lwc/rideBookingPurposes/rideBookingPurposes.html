@@ -1,0 +1,31 @@
+<template>
+    <h3 class="sub-heading">{labels.bookingPurposes}</h3>
+    <p class="help-text">{labels.shiftToSelect}</p>
+    <div class="multi-select-wrapper">
+        <div class={triggerClass} onclick={toggleDropdown}>
+            <template if:true={displayText}>
+                <span class="selected-text">{displayText}</span>
+            </template>
+            <template if:false={displayText}>
+                <span class="placeholder">{labels.selectionPlaceholder}</span>
+            </template>
+            <span class="chevron">&#9662;</span>
+        </div>
+        <template if:true={isOpen}>
+            <div class="multi-select-overlay" onclick={closeDropdown}></div>
+            <div class="multi-select-dropdown">
+                <template for:each={dropdownItems} for:item="item">
+                    <div key={item.value}
+                         class={item.itemClass}
+                         data-value={item.value}
+                         onclick={handleItemClick}>
+                        <span class="check-icon">
+                            <template if:true={item.selected}>&#10003;</template>
+                        </span>
+                        <span>{item.label}</span>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

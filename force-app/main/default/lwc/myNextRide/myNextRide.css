@@ -1,0 +1,110 @@
+:host { display: block; }
+
+.card-container {
+    background: #f8f8f8;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+}
+.card-container:hover {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 0 0 16px 0;
+}
+
+/* Action Buttons */
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+}
+
+.btn-outline {
+    background: #ffffff;
+    border: 2px solid #1a1a1a;
+    color: #1a1a1a;
+}
+.btn-outline:hover { background: #f0f0f0; }
+.btn-icon-dark { --sds-c-icon-color-foreground-default: #1a1a1a; }
+
+/* Field rows */
+.field-row { margin-bottom: 8px; }
+
+.field-block {
+    margin-bottom: 12px;
+}
+
+.field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #706e6b;
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+.field-value {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+.field-underline {
+    height: 1px;
+    background: #d5d5d5;
+}
+
+/* Driver */
+.driver-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.driver-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.driver-link {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0070d2;
+    text-decoration: none;
+}
+.driver-link:hover { text-decoration: underline; }
+
+@media (max-width: 767px) {
+    .card-container { padding: 20px 16px; }
+    .card-title { font-size: 20px; }
+}

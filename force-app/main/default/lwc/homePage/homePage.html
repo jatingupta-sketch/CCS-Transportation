@@ -1,0 +1,155 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-26-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div class="home-container">
+
+        <!-- System Alert -->
+        <c-system-alert
+            message={alertMessage}
+            labels={labels}
+            ondismiss={handleAlertDismiss}>
+        </c-system-alert>
+
+        <!-- Request Ride button — top right -->
+        <div class="top-action">
+            <lightning-button
+                label={labels.requestRide}
+                variant="brand"
+                class="btn-request"
+                onclick={handleRequestRide}>
+            </lightning-button>
+        </div>
+
+        <!-- My Next Ride Request -->
+        <template lwc:if={hasNextRide}>
+            <c-my-next-ride
+                ride-data={nextRideData}
+                labels={labels}
+                oneditride={handleEditNextRide}
+                oncancelride={handleCancelNextRide}
+                onrideselect={handleNextRideClick}>
+            </c-my-next-ride>
+        </template>
+
+        <template lwc:if={noNextRide}>
+            <div class="empty-card">
+                <p class="empty-card-text">{labels.noNextRide}</p>
+            </div>
+        </template>
+
+        <!-- Upcoming Ride Requests -->
+        <div class="upcoming-section">
+            <div class="upcoming-header">
+                <h2 class="upcoming-title">{labels.upcomingRideRequests}</h2>
+                <template lwc:if={showViewEmptyState}>
+                    <!-- <button class="btn-view-empty" onclick={handleViewEmptyState}>
+                        <lightning-icon icon-name="utility:chat" size="xx-small" class="btn-empty-icon"></lightning-icon>
+                        {labels.viewEmptyState}
+                    </button> -->
+                </template>
+            </div>
+
+            <template lwc:if={hasUpcomingRides}>
+                <div class="table-wrapper">
+                    <table class="slds-table slds-table_bordered slds-table_fixed-layout rides-table"
+                           role="grid"
+                           aria-label={labels.upcomingRideRequests}>
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <template for:each={columnsWithSort} for:item="col">
+                                    <th key={col.fieldName}
+                                        scope="col"
+                                        class="sortable-th"
+                                        style={col.thStyle}>
+                                        <div class="th-inner slds-truncate"
+                                             title={col.label}
+                                             data-field={col.fieldName}
+                                             onclick={handleSort}>
+                                            <span class="th-label">{col.label}</span>
+                                            <lightning-icon
+                                                icon-name={col.sortIcon}
+                                                size="xx-small"
+                                                class="sort-icon">
+                                            </lightning-icon>
+                                        </div>
+                                    </th>
+                                </template>
+                                <th scope="col" class="action-th">
+                                    <span class="slds-assistive-text">Row Actions</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={displayedRides} for:item="ride">
+                                <tr key={ride.id} class={ride.rowClass}>
+                                    <td>
+                                        <div class="slds-truncate" title={ride.pickupTime}>
+                                            <a href="#"
+                                               class="pickup-link"
+                                               data-id={ride.id}
+                                               onclick={handleRideClick}>
+                                                {ride.pickupTime}
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate" title={ride.pickupAddress}>
+                                            {ride.pickupAddress}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate" title={ride.destination}>
+                                            {ride.destination}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate" title={ride.statusLabel}>
+                                            <span class={ride.statusClass}>{ride.statusLabel}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate" title={ride.volunteerDriver}>
+                                            {ride.volunteerDriver}
+                                        </div>
+                                    </td>
+                                    <td class="cell-action">
+                                        <template lwc:if={ride.hasActions}>
+                                            <lightning-button-menu
+                                                icon-name="utility:chevrondown"
+                                                variant="border"
+                                                menu-alignment="right"
+                                                alternative-text={ride.actionAltText}
+                                                data-id={ride.id}
+                                                onselect={handleRowAction}>
+                                                <template for:each={ride.actions} for:item="action">
+                                                    <lightning-menu-item
+                                                        key={action.value}
+                                                        value={action.value}
+                                                        label={action.label}>
+                                                    </lightning-menu-item>
+                                                </template>
+                                            </lightning-button-menu>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+
+            <template lwc:if={noUpcomingRides}>
+                <div class="empty-state">
+                    <lightning-icon icon-name="standard:record" size="large"
+                                    class="slds-m-bottom_small"></lightning-icon>
+                    <p class="empty-text">{labels.noUpcomingRequests}</p>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

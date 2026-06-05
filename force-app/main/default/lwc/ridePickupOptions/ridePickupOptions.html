@@ -1,0 +1,42 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-14-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div class="options-header">
+        <h2 class="section-heading">{sectionLabel}</h2>
+        <template if:true={showSameAsOutbound}>
+            <div class="toggle-container" onclick={handleToggle}>
+                <span class="toggle-label">{labels.sameAsOutbound}</span>
+                <div class={toggleClass}>
+                    <div class="toggle-thumb"></div>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <div class="options-content">
+    <h3 class="sub-heading">{labels.personalItems}</h3>
+    <div class="form-group">
+        <select class="field-select" onchange={handlePersonalItemChange} disabled={disabled}>
+            <option value=""></option>
+            <template for:each={personalItemOptions} for:item="item">
+                <option key={item.value} value={item.value}>{item.label}</option>
+            </template>
+        </select>
+    </div>
+
+    <h3 class="sub-heading">{labels.passengers}</h3>
+    <p class="help-text">
+        {labels.escortMessage} <a href="javascript:void(0)">{labels.contactUs}</a> {labels.toCompleteRequest}
+    </p>
+    <p class="passenger-text">{labels.myself}</p>
+
+    <c-ride-booking-purposes options={bookingPurposeOptions} selected-values={selectedBookingPurposes}
+        disabled={disabled} labels={labels} onbookingchange={handleBookingChange}>
+    </c-ride-booking-purposes>
+    </div>
+</template>

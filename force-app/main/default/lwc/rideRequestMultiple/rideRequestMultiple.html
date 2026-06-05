@@ -1,0 +1,76 @@
+<template>
+    <div class="tab-content">
+        <div class="multi-table-wrapper">
+            <table class="multi-table">
+                <thead>
+                    <tr>
+                        <th>{labels.roundTripHeader}</th>
+                        <th>{labels.pickUpHeader}</th>
+                        <th>{labels.destinationHeader}</th>
+                        <th>{labels.dateHeader}</th>
+                        <th>{labels.startHeader}</th>
+                        <th>{labels.endHeader}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={requests} for:item="req">
+                        <tr key={req.id}>
+                            <td>
+                                <div class="toggle-container" data-row-id={req.id} onclick={handleToggle}>
+                                    <span class="toggle-label">{labels.thisIsRoundTrip}</span>
+                                    <div class={req.toggleClass}>
+                                        <div class="toggle-thumb"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <select class="field-select" data-row-id={req.id} data-field="pickup" onchange={handleFieldChange}>
+                                    <option value=""></option>
+                                    <template for:each={locationOptions} for:item="loc">
+                                        <option key={loc.value} value={loc.value}>{loc.label}</option>
+                                    </template>
+                                </select>
+                            </td>
+                            <td>
+                                <select class="field-select" data-row-id={req.id} data-field="destination" onchange={handleFieldChange}>
+                                    <option value=""></option>
+                                    <template for:each={locationOptions} for:item="loc">
+                                        <option key={loc.value} value={loc.value}>{loc.label}</option>
+                                    </template>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="date" class="field-input" data-row-id={req.id} data-field="date" onchange={handleFieldChange} />
+                            </td>
+                            <td>
+                                <select class="field-select" data-row-id={req.id} data-field="startTime" onchange={handleFieldChange}>
+                                    <option value=""></option>
+                                    <template for:each={timeOptions} for:item="time">
+                                        <option key={time.value} value={time.value}>{time.label}</option>
+                                    </template>
+                                </select>
+                            </td>
+                            <td>
+                                <select class="field-select" data-row-id={req.id} data-field="endTime" onchange={handleFieldChange}>
+                                    <option value=""></option>
+                                    <template for:each={timeOptions} for:item="time">
+                                        <option key={time.value} value={time.value}>{time.label}</option>
+                                    </template>
+                                </select>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="add-request-row">
+            <button class="btn btn-outline" onclick={addRequest}>{labels.addRequest}</button>
+        </div>
+
+        <div class="button-row">
+            <button class="btn btn-cancel" onclick={handleCancel}>{labels.cancel}</button>
+            <button class="btn btn-confirm" onclick={handleConfirmAll}>{labels.confirmAllRequests}</button>
+        </div>
+    </div>
+</template>

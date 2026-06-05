@@ -1,0 +1,15 @@
+<template>
+    <template lwc:if={isListView}>
+        <c-upcoming-rides
+            onrideselect={handleRideSelect}
+            onrideaction={handleRideAction}>
+        </c-upcoming-rides>
+    </template>
+    <template lwc:if={isDetailView}>
+        <c-ride-detail
+            record-id={selectedRecordId}
+            onback={handleBackToList}
+            onstatusnavigate={handleStatusNavigate}>
+        </c-ride-detail>
+    </template>
+</template>

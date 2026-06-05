@@ -1,0 +1,58 @@
+<template>
+    <div class="detail-container">
+
+        <a class="back-link" onclick={handleBack}>
+            <lightning-icon icon-name="utility:chevronleft" size="xx-small" class="back-icon"></lightning-icon>
+            {backLabel}
+        </a>
+
+        <!-- Header -->
+        <c-ride-detail-header
+            work-order-number={data.workOrderNumber}
+            work-order-date={data.date}
+            status={data.status}
+            show-edit-button={showEditButton}
+            show-duplicate-button={showDuplicateButton}
+            show-contact-message={showContactMessage}
+            labels={labels}
+            oneditride={handleEditRide}
+            onduplicateride={handleDuplicateRide}>
+        </c-ride-detail-header>
+
+        <!-- ✅ Two Card Layout -->
+        <div class="trip-body">
+            <div class="slds-grid slds-wrap slds-gutters_large">
+
+                <!-- Outgoing Trip -->
+                <div class={outgoingColumnClass}>
+                    <c-ride-trip-column
+                        heading={labels.outgoingTrip}
+                        trip-data={data.outgoing}
+                        show-edit-icons={showEditIcons}
+                        show-driver-info={showDriverInfo}
+                        labels={labels}
+                        leg-key="outgoing"
+                        oncancelleg={handleCancelLeg}
+                        oneditfield={handleFieldEdit}>
+                    </c-ride-trip-column>
+                </div>
+
+                <!-- Return Trip — only if round trip -->
+                <template lwc:if={isRoundTrip}>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                        <c-ride-trip-column
+                            heading={labels.returnTrip}
+                            trip-data={data.returnTrip}
+                            show-edit-icons={showEditIcons}
+                            labels={labels}
+                            leg-key="return"
+                            oncancelleg={handleCancelLeg}
+                            oneditfield={handleFieldEdit}>
+                        </c-ride-trip-column>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+    </div>
+</template>

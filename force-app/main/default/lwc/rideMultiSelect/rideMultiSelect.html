@@ -1,0 +1,67 @@
+<template>
+    <div class="multi-select-wrapper">
+
+        <!-- Selected pills row -->
+        <template lwc:if={hasSelections}>
+            <div class="pills-row">
+                <template for:each={pillsData} for:item="pill">
+                    <span key={pill.value} class="pill">
+                        <span class="pill-label">{pill.label}</span>
+                        <button class="pill-remove" data-value={pill.value} onclick={handlePillRemove} title="Remove" type="button">
+                            <lightning-icon icon-name="utility:close" size="xx-small" class="pill-close-icon"></lightning-icon>
+                        </button>
+                    </span>
+                </template>
+            </div>
+        </template>
+
+        <!-- Trigger -->
+        <div class={triggerClass} onclick={toggleDropdown}>
+            <template lwc:if={hasSelections}>
+                <span class="trigger-text">{selectionSummary}</span>
+            </template>
+            <template lwc:if={noSelections}>
+                <span class="trigger-placeholder">{placeholderText}</span>
+            </template>
+            <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="trigger-chevron"></lightning-icon>
+        </div>
+
+        <!-- Dropdown -->
+        <template lwc:if={isOpen}>
+            <div class="dropdown-overlay" onclick={closeDropdown}></div>
+            <div class="dropdown-panel">
+
+                <!-- Search bar -->
+                <div class="dropdown-search">
+                    <lightning-icon icon-name="utility:search" size="xx-small" class="search-icon"></lightning-icon>
+                    <input
+                        type="text"
+                        class="search-input"
+                        placeholder={searchPlaceholder}
+                        value={searchTerm}
+                        oninput={handleSearch}
+                        onclick={stopPropagation} />
+                </div>
+
+                <!-- Clear all button -->
+                <button class={clearAllClass} onclick={handleClearAll} type="button">
+                    {labels.clearAll}
+                </button>
+
+                <!-- Options list -->
+                <div class="dropdown-options">
+                    <template lwc:if={hasDisplayOptions}>
+                        <template for:each={displayOptions} for:item="opt">
+                            <div key={opt.value} class="dropdown-option" data-value={opt.value} onclick={handleItemClick}>
+                                <span class="option-label">{opt.label}</span>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:if={showEmptyState}>
+                        <div class="dropdown-empty">{labels.noMatches}</div>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

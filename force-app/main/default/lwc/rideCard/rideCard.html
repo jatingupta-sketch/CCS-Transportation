@@ -1,0 +1,178 @@
+<!--
+  @description       :
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             :
+  @last modified on  : 06-02-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div class={cardClass}>
+
+        <!-- Card Header (always visible) -->
+        <div class="card-header" onclick={handleHeaderClick}>
+            <div class="header-left">
+                <span class="card-title">{cardTitle}</span>
+                <span class={statusDotClass} title={statusTitle}></span>
+            </div>
+
+            <div class="header-right">
+                <!-- Round-trip toggle -->
+                <div class="toggle-container" onclick={stopPropagation}>
+                    <span class="toggle-label">{labels.thisIsRoundTrip}</span>
+                    <label class="toggle-switch">
+                        <input
+                            type="checkbox"
+                            checked={cardData.isRoundTrip}
+                            data-field="isRoundTrip"
+                            onchange={handleRoundTripToggle}
+                        />
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Delete button -->
+                <template lwc:if={showDeleteButton}>
+                    <button class="delete-btn" onclick={handleDeleteClick} title="Delete this ride" type="button">
+                        <lightning-icon icon-name="utility:delete" size="small" class="delete-icon"></lightning-icon>
+                    </button>
+                </template>
+
+                <!-- Expand/collapse chevron -->
+                <lightning-icon icon-name={chevronIcon} size="small" class="expand-icon"></lightning-icon>
+            </div>
+        </div>
+
+        <!-- Delete confirmation banner -->
+        <template lwc:if={isDeleteConfirming}>
+            <div class="delete-confirm-banner">
+                <span class="delete-confirm-text">{labels.deleteRide}</span>
+                <div class="delete-confirm-actions">
+                    <button class="btn-confirm-no" onclick={handleCancelDelete} type="button">{labels.no}</button>
+                    <button class="btn-confirm-yes" onclick={handleConfirmDelete} type="button">{labels.yes}</button>
+                </div>
+            </div>
+        </template>
+
+        <!-- EXPANDED BODY -->
+        <template lwc:if={cardData.isExpanded}>
+            <div class="card-body">
+
+                <!-- Locations row -->
+                <div class="slds-grid slds-wrap slds-gutters_x-large">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                        <c-ride-location-selector field-label={labels.pickupLocation} field-id="pickupLocation"
+                            options={locationOptions} value={cardData.pickupLocationId}
+                            onlocationchange={handleLocationChange}>
+                        </c-ride-location-selector>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                        <c-ride-location-selector field-label={labels.destination} field-id="destinationLocation"
+                            options={locationOptions} value={cardData.destinationLocationId}
+                            onlocationchange={handleLocationChange}>
+                        </c-ride-location-selector>
+                    </div>
+                </div>
+
+                <p class="help-text">
+                    {labels.cantFindAddress}
+                    <a href="javascript:void(0)" class="help-link">{labels.contactUs}</a>
+                    {labels.contactUsRegister}
+                </p>
+
+                <!-- Date and Time -->
+                <c-ride-date-time-picker mode={dateTimeMode} labels={labels} time-options={timeOptions}
+                    date-value={cardData.rideDate} start-time-value={cardData.appointmentStartTime}
+                    end-time-value={cardData.approximateEndTime} pickup-is-home={cardData.pickupIsHome}
+                    destination-is-home={cardData.destinationIsHome} ondatetimechange={handleDateTimeChange}>
+                </c-ride-date-time-picker>
+
+                <!-- Pickup Options -->
+                <h3 class="section-heading">{labels.pickupOptions}</h3>
+
+                <!-- Personal Items -->
+                <h4 class="sub-heading">{labels.personalItems}</h4>
+                <c-ride-multi-select options={personalItemOptions} selected-values={cardData.personalItems}
+                    field-name="personalItems" labels={labels} placeholder={labels.selectionPlaceholder}
+                    onchange={handleMultiSelectChange}>
+                </c-ride-multi-select>
+
+                <!-- Passengers -->
+                <h4 class="sub-heading">{labels.passengers}</h4>
+                <p class="help-text">
+                    {labels.escortMessage}
+                    <a href="javascript:void(0)" class="help-link">{labels.contactUs}</a>
+                    {labels.toCompleteRequest}
+                </p>
+                <p class="passenger-text">{labels.myself}</p>
+
+                <!-- Booking Purposes -->
+                <h4 class="sub-heading">{labels.bookingPurposes}</h4>
+                <c-ride-multi-select options={bookingPurposeOptions} selected-values={cardData.bookingPurposes}
+                    field-name="bookingPurposes" top-n="5" sort-order="asc" labels={labels}
+                    placeholder={labels.selectionPlaceholder} onchange={handleMultiSelectChange}>
+                </c-ride-multi-select>
+            </div>
+        </template>
+
+        <!-- COLLAPSED BODY -->
+        <template lwc:if={isCollapsed}>
+            <div class="card-collapsed-body">
+                <div class="summary-grid">
+
+                    <div class="summary-field">
+                        <span class="summary-label">{labels.pickupLocation}</span>
+                        <span class="summary-value">{summaryPickupLabel}</span>
+                    </div>
+
+                    <!-- <span class="summary-arrow">→</span> -->
+                    <lightning-icon icon-name={tripDirectionIcon} size="x-small" class="summary-arrow-icon">
+                    </lightning-icon>
+
+                    <div class="summary-field">
+                        <span class="summary-label">{labels.destination}</span>
+                        <span class="summary-value">{summaryDestinationLabel}</span>
+                    </div>
+
+                    <div class="summary-field">
+                        <span class="summary-label">{labels.date}</span>
+                        <span class="summary-value">{summaryDateLabel}</span>
+                    </div>
+
+                    <!-- Round-trip: separate Start / End -->
+                    <template lwc:if={cardData.isRoundTrip}>
+                        <div class="summary-field">
+                            <span class="summary-label">Start</span>
+                            <span class="summary-value">{summaryStartTime}</span>
+                        </div>
+
+                        <div class="summary-field">
+                            <span class="summary-label">End</span>
+                            <span class="summary-value">{summaryEndTime}</span>
+                        </div>
+                    </template>
+
+                    <!-- One-way -->
+                    <template lwc:if={isOneWay}>
+                        <div class="summary-field">
+                            <span class="summary-label">{summaryTimeFieldLabel}</span>
+                            <span class="summary-value">{summaryTimeLabel}</span>
+                        </div>
+                    </template>
+
+                    <!-- Booking purposes pills -->
+                    <div class="summary-field booking-summary-field">
+                        <span class="summary-label">{labels.bookingPurposes}</span>
+                        <div class="summary-pills">
+                            <template for:each={bookingSummary} for:item="purpose">
+                                <span key={purpose} class="summary-pill">{purpose}</span>
+                            </template>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>
