@@ -77,6 +77,7 @@ export default class RideDetail extends NavigationMixin(LightningElement) {
 
     data = {};
     isEditMode = false;
+    @api isDuplicating = false;
 
     labels = {
         backToUpcoming: ride_BackToUpcoming,
@@ -395,29 +396,45 @@ export default class RideDetail extends NavigationMixin(LightningElement) {
         console.log('[RideDetail] Cancel ride:', this.recordId);
     }
 
+    // handleDuplicateRide() {
+    //     // TODO: Navigate to Request Ride tab with pre-filled data
+    //     console.log('[RideDetail] Duplicate ride:', this.recordId);
+    // }
+
+
     handleDuplicateRide() {
-        // TODO: Navigate to Request Ride tab with pre-filled data
-        console.log('[RideDetail] Duplicate ride:', this.recordId);
+        if (!this.recordId || this.isDuplicating) return;
+
+        this.isDuplicating = true;
+
+        this[NavigationMixin.Navigate]({
+            type: 'comm__namedPage',
+            attributes: { name: 'Request_Ride__c' },  // 🔧 use your actual page API name
+            state: {
+                duplicateFrom: this.recordId
+            }
+        });
     }
+
 
     handleFieldEdit(event) {
         console.log('[RideDetail] Edit field:', event.detail.fieldName, event.detail.trip);
     }
     _showToast(title, message, variant) {
-    this.dispatchEvent(
-        new ShowToastEvent({ title, message, variant })
-    );
-}
+        this.dispatchEvent(
+            new ShowToastEvent({ title, message, variant })
+        );
+    }
 
     handleCancelLeg(event) {
-    const legKey = event.detail.legKey;
-    console.log('🚨 Cancel Leg requested:', legKey);
+        const legKey = event.detail.legKey;
+        console.log('🚨 Cancel Leg requested:', legKey);
 
-    // TODO Phase 2: call Apex to cancel the matching child Work Order
-    this._showToast(
-        'Cancel Request',
-        `Cancel requested for ${legKey === 'outgoing' ? 'Outgoing' : 'Return'} Trip`,
-        'info'
-    );
-}
+        // TODO Phase 2: call Apex to cancel the matching child Work Order
+        this._showToast(
+            'Cancel Request',
+            `Cancel requested for ${legKey === 'outgoing' ? 'Outgoing' : 'Return'} Trip`,
+            'info'
+        );
+    }
 }

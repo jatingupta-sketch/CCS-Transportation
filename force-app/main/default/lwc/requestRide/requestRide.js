@@ -1,8 +1,20 @@
 import { LightningElement, api, wire } from 'lwc';
-import { CurrentPageReference } from 'lightning/navigation';
+import { CurrentPageReference, NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import { getRecord, getFieldValue } from 'lightning/uiRecordApi';
+import USER_ID from '@salesforce/user/Id';
 
-/* ── Custom Label imports ── */
+import USER_CONTACT_ID from '@salesforce/schema/User.ContactId';
+import USER_ACCOUNT_ID from '@salesforce/schema/User.Contact.AccountId';
+
+/* ── Apex ── */
+import getInitialData from '@salesforce/apex/RideRequestController.getInitialData';
+import createRides from '@salesforce/apex/RideRequestController.createRides';
+import getRideForDuplicate from '@salesforce/apex/RideRequestController.getRideForDuplicate';
+
+/* ─────────────────────────────────────────────
+   CUSTOM LABELS — UI
+   ───────────────────────────────────────────── */
 import ride_RequestARide from '@salesforce/label/c.ride_RequestARide';
 import ride_AddAnotherRide from '@salesforce/label/c.ride_AddAnotherRide';
 import ride_ConfirmRideRequest from '@salesforce/label/c.ride_ConfirmRideRequest';
@@ -49,16 +61,50 @@ import ride_OneWayBadge from '@salesforce/label/c.ride_OneWayBadge';
 import ride_RoundTripBadge from '@salesforce/label/c.ride_RoundTripBadge';
 import ride_RideCreatedToast from '@salesforce/label/c.ride_RideCreatedToast';
 
-/* ── Mock data ── */
-const MOCK_LOCATIONS = [
-    { value: 'loc_home', label: '8888 Street Address, RD, City Name, Province, M8M 8M8 (Home)', isHome: true },
-    { value: 'loc_hospital', label: 'Hospital General – Downtown', isHome: false },
-    { value: 'loc_clinic', label: 'Clinic and Center Name – City', isHome: false },
-    { value: 'loc_cancer', label: 'Cancer Centre – West Campus', isHome: false },
-    { value: 'loc_imaging', label: 'Medical Imaging Centre', isHome: false }
-];
+/* ─────────────────────────────────────────────
+   CUSTOM LABELS — Apex error labels
+   ───────────────────────────────────────────── */
+import RIDE_ERR_VALIDATION from '@salesforce/label/c.ride_Err_Validation';
+import RIDE_ERR_GENERIC from '@salesforce/label/c.ride_Err_Generic';
 
-const MOCK_TIMES = [
+/* ─────────────────────────────────────────────
+   CUSTOM LABELS — Toast titles (NEW)
+   ───────────────────────────────────────────── */
+import ride_Toast_Success from '@salesforce/label/c.ride_Toast_Success';
+import ride_Toast_Error from '@salesforce/label/c.ride_Toast_Error';
+import ride_Toast_Warning from '@salesforce/label/c.ride_Toast_Warning';
+
+/* ─────────────────────────────────────────────
+   CUSTOM LABELS — Toast messages (NEW)
+   ───────────────────────────────────────────── */
+import ride_Toast_RidesCreatedMulti from '@salesforce/label/c.ride_Toast_RidesCreatedMulti';
+import ride_Toast_RidePrefix from '@salesforce/label/c.ride_Toast_RidePrefix';
+import ride_Toast_SaveFailed from '@salesforce/label/c.ride_Toast_SaveFailed';
+
+/* ─────────────────────────────────────────────
+   CUSTOM LABELS — Validation errors (NEW)
+   ───────────────────────────────────────────── */
+import ride_Val_PickupRequired from '@salesforce/label/c.ride_Val_PickupRequired';
+import ride_Val_DestinationRequired from '@salesforce/label/c.ride_Val_DestinationRequired';
+import ride_Val_DifferentLocations from '@salesforce/label/c.ride_Val_DifferentLocations';
+import ride_Val_DateRequired from '@salesforce/label/c.ride_Val_DateRequired';
+import ride_Val_DateMin3Days from '@salesforce/label/c.ride_Val_DateMin3Days';
+import ride_Val_StartTimeRequired from '@salesforce/label/c.ride_Val_StartTimeRequired';
+import ride_Val_EndTimeRequired from '@salesforce/label/c.ride_Val_EndTimeRequired';
+import ride_Val_TimesEqual from '@salesforce/label/c.ride_Val_TimesEqual';
+import ride_Val_EndAfterStart from '@salesforce/label/c.ride_Val_EndAfterStart';
+import ride_Val_TimeRequired from '@salesforce/label/c.ride_Val_TimeRequired';
+import ride_LoadingLocations from '@salesforce/label/c.ride_LoadingLocations';
+import ride_Status_Complete from '@salesforce/label/c.ride_Status_Complete';
+import ride_Status_HasErrors from '@salesforce/label/c.ride_Status_HasErrors';
+import ride_Status_Incomplete from '@salesforce/label/c.ride_Status_Incomplete';
+import ride_DuplicateAbove from '@salesforce/label/c.ride_DuplicateRide';
+
+
+/* ─────────────────────────────────────────────
+   STATIC TIME OPTIONS (UI only — backend ignores)
+   ───────────────────────────────────────────── */
+const STATIC_TIMES = [
     { value: '08:00', label: '8:00 AM' },
     { value: '09:00', label: '9:00 AM' },
     { value: '10:00', label: '10:00 AM' },
@@ -72,32 +118,19 @@ const MOCK_TIMES = [
     { value: '18:00', label: '6:00 PM' }
 ];
 
-const MOCK_PERSONAL_ITEMS = [
-    { value: 'walker', label: 'Walker (Folding)' },
-    { value: 'wheelchair', label: 'Wheelchair' },
-    { value: 'cane', label: 'Cane' },
-    { value: 'oxygen', label: 'Oxygen Tank' },
-    { value: 'none', label: 'None' }
-];
+/* ─────────────────────────────────────────────
+   FORMAT UTILITY — replaces {0}, {1}, etc. in label strings
+   ───────────────────────────────────────────── */
+const format = (template, ...args) =>
+    template.replace(/\{(\d+)\}/g, (m, i) => (args[i] !== undefined ? args[i] : m));
 
-const MOCK_BOOKING_PURPOSES = [
-    { value: 'bcg', label: 'BCG Treatment' },
-    { value: 'biopsy', label: 'Biopsy' },
-    { value: 'bloodwork', label: 'Blood Work' },
-    { value: 'bone', label: 'Bone Density' },
-    { value: 'chemo', label: 'Chemotherapy' },
-    { value: 'consultation', label: 'Consultation' },
-    { value: 'ctscan', label: 'CT Scan' },
-    { value: 'mammogram', label: 'Mammogram' },
-    { value: 'mri', label: 'MRI Scan' },
-    { value: 'radiation', label: 'Radiation' },
-    { value: 'xray', label: 'X-Ray' }
-];
-
+/* ─────────────────────────────────────────────
+   CARD FACTORY
+   ───────────────────────────────────────────── */
 let nextCardId = 1;
 const createBlankCard = (accountId = null) => ({
     id: `card_${nextCardId++}`,
-    accountId: accountId,         // 🚀 NEW — auto-linked to Account
+    accountId,
     isExpanded: true,
     isRoundTrip: false,
     pickupLocationId: '',
@@ -114,16 +147,30 @@ const createBlankCard = (accountId = null) => ({
     validationErrors: {}
 });
 
-export default class RequestRide extends LightningElement {
+export default class RequestRide extends NavigationMixin(LightningElement) {
 
-    /* ── Salesforce auto-populates this when used as Quick Action ── */
     @api recordId;
 
+    /* ── State ── */
     cards = [];
     isSaving = false;
     showConfirmModal = false;
+    isLoadingInitial = true;
+    duplicateFromId = null;
+    isLoadingDuplicate = false;
 
+
+    /* ── Salesforce-driven data ── */
+    locationOptions = [];
+    personalItemOptions = [];
+    bookingPurposeOptions = [];
+
+    /* ── Portal user's resolved Account Id ── */
+    _resolvedAccountId = null;
+
+    /* ── Labels ── */
     labels = {
+        // UI labels
         requestARide: ride_RequestARide,
         addAnotherRide: ride_AddAnotherRide,
         confirmRideRequest: ride_ConfirmRideRequest,
@@ -168,40 +215,181 @@ export default class RequestRide extends LightningElement {
         endTime: ride_EndTime,
         oneWayBadge: ride_OneWayBadge,
         roundTripBadge: ride_RoundTripBadge,
-        rideCreatedToast: ride_RideCreatedToast
+        rideCreatedToast: ride_RideCreatedToast,
+
+        statusComplete: ride_Status_Complete,
+        statusHasErrors: ride_Status_HasErrors,
+        statusIncomplete: ride_Status_Incomplete,
+
+
+        // Apex error labels
+        errValidation: RIDE_ERR_VALIDATION,
+        errGeneric: RIDE_ERR_GENERIC,
+
+        // Toast titles
+        toastSuccess: ride_Toast_Success,
+        toastError: ride_Toast_Error,
+        toastWarning: ride_Toast_Warning,
+
+        // Toast messages
+        toastRidesCreatedMulti: ride_Toast_RidesCreatedMulti,
+        toastRidePrefix: ride_Toast_RidePrefix,
+        toastSaveFailed: ride_Toast_SaveFailed,
+
+        // Validation
+        valPickupRequired: ride_Val_PickupRequired,
+        valDestinationRequired: ride_Val_DestinationRequired,
+        valDifferentLocations: ride_Val_DifferentLocations,
+        valDateRequired: ride_Val_DateRequired,
+        valDateMin3Days: ride_Val_DateMin3Days,
+        valStartTimeRequired: ride_Val_StartTimeRequired,
+        valEndTimeRequired: ride_Val_EndTimeRequired,
+        valTimesEqual: ride_Val_TimesEqual,
+        valEndAfterStart: ride_Val_EndAfterStart,
+        valTimeRequired: ride_Val_TimeRequired,
+        loadingLocations: ride_LoadingLocations,
+        duplicateAbove: ride_DuplicateAbove
     };
 
+    /* ─────────────────────────────────────────────
+       Page Reference (portal recordId fallback)
+       ───────────────────────────────────────────── */
     @wire(CurrentPageReference)
     handlePageRef(pageRef) {
-        // Portal mode might pass recordId via URL state
         if (!this.recordId && pageRef?.state?.recordId) {
             this.recordId = pageRef.state.recordId;
         }
+
+        if (pageRef?.state?.duplicateFrom) {
+            this.duplicateFromId = pageRef.state.duplicateFrom;
+            this._loadDuplicate();
+        }
+
+    }
+    async _loadDuplicate() {
+    if (!this.duplicateFromId) return;
+
+    this.isLoadingDuplicate = true;
+
+    try {
+        const r = await getRideForDuplicate({
+            workOrderId: this.duplicateFromId
+        });
+
+        if (r) {
+            const newCard = createBlankCard(this.accountId);
+
+            newCard.isRoundTrip           = !!r.isRoundTrip;
+            newCard.pickupLocationId      = r.pickupId || '';
+            newCard.destinationLocationId = r.destinationId || '';
+            newCard.appointmentStartTime  = r.appointmentStartTime || '';
+            newCard.approximateEndTime    = r.approximateEndTime || '';
+            newCard.bookingPurposes       = r.bookingPurposes || [];
+            newCard.personalItems         = r.mobilityAids || [];
+            newCard.rideDate              = '';
+
+            this.cards = [newCard];
+        }
+
+    } catch (err) {
+        this._showToast(
+            this.labels.toastError,
+            this.labels.errGeneric,
+            'error'
+        );
+    } finally {
+        this.isLoadingDuplicate = false;
+    }
+}
+
+    /* ─────────────────────────────────────────────
+       Fetch logged-in User's Contact + Account Id
+       (used in portal mode where recordId is null)
+       ───────────────────────────────────────────── */
+    @wire(getRecord, {
+        recordId: USER_ID,
+        fields: [USER_CONTACT_ID, USER_ACCOUNT_ID]
+    })
+    wiredUser({ data, error }) {
+        if (data) {
+            const accountId = getFieldValue(data, USER_ACCOUNT_ID);
+            this._resolvedAccountId = accountId;
+
+            // Seed existing cards with resolved accountId
+            if (accountId) {
+                this.cards = this.cards.map(c => ({
+                    ...c,
+                    accountId: c.accountId || accountId
+                }));
+            }
+        } else if (error) {
+            // eslint-disable-next-line no-console
+            console.error('getRecord(User) error:', error);
+        }
     }
 
-    // connectedCallback() {
-    //     // 🚀 Auto-fill Account context on first card
-    //     this.cards = [createBlankCard(this.recordId || null)];
-    // }
+    /* ─────────────────────────────────────────────
+       Apex wire — loads Locations + Picklists once
+       ───────────────────────────────────────────── */
+    @wire(getInitialData, { accountId: '$accountId' })
+    wiredInitial({ data, error }) {
+        if (data) {
+
+            this.locationOptions = (data.locations || []).map(l => ({
+                value: l.id,
+                label: l.name,
+                isHome: l.isHome === true,
+                type: l.type
+            }));
+
+            this.bookingPurposeOptions = (data.bookingPurposes || []).map(v => ({
+                value: v, label: v
+            }));
+
+            this.personalItemOptions = (data.mobilityAids || []).map(v => ({
+                value: v, label: v
+            }));
+
+            this.isLoadingInitial = false;
+
+            if (!this.cards.length) {
+                this.cards = [createBlankCard(this.accountId || null)];
+            }
+        } else if (error) {
+            this.isLoadingInitial = false;
+            this._showToast(this.labels.toastError, this.labels.errGeneric, 'error');
+            // eslint-disable-next-line no-console
+            console.error('getInitialData error:', error);
+        }
+    }
+
+    /* ─────────────────────────────────────────────
+       LIFECYCLE
+       ───────────────────────────────────────────── */
     connectedCallback() {
-        console.log('🚀 Request Ride opened');
-        console.log('📦 recordId from Salesforce:', this.recordId);
-
-        this.cards = [createBlankCard(this.recordId || null)];
+        // Defensive init — if Apex is delayed, still show one card placeholder
+        if (!this.cards.length) {
+            this.cards = [createBlankCard(this.recordId || null)];
+        }
     }
 
-    /* ── Mode helpers ── */
+    /* ─────────────────────────────────────────────
+       MODE HELPERS
+       ───────────────────────────────────────────── */
     get isInternalMode() { return !!this.recordId; }
     get isPortalMode() { return !this.recordId; }
 
-    /* ── Computed ── */
-    get locationOptions() { return MOCK_LOCATIONS; }
-    get timeOptions() { return MOCK_TIMES; }
-    get personalItemOptions() { return MOCK_PERSONAL_ITEMS; }
-    get bookingPurposeOptions() { return MOCK_BOOKING_PURPOSES; }
+    get accountId() {
+        // Internal mode → recordId is the Account Id
+        // Portal mode → resolved via getRecord wire
+        return this.recordId || this._resolvedAccountId || null;
+    }
+
+    /* ── UI getters ── */
+    get timeOptions() { return STATIC_TIMES; }
 
     get showDeleteButtons() { return this.cards.length > 1; }
-    get notSaving() { return !this.isSaving; }
+    //get notSaving() { return !this.isSaving; }
 
     get showClearAll() {
         if (this.cards.length > 1) return true;
@@ -218,7 +406,9 @@ export default class RequestRide extends LightningElement {
         );
     }
 
-    /* ── Card management ── */
+    /* ─────────────────────────────────────────────
+       CARD MANAGEMENT
+       ───────────────────────────────────────────── */
     handleCardToggle(event) {
         const targetId = event.detail.cardId;
         this.cards = this.cards.map(c => ({
@@ -236,7 +426,7 @@ export default class RequestRide extends LightningElement {
 
     handleAddCard() {
         const collapsed = this.cards.map(c => ({ ...c, isExpanded: false }));
-        const newCard = createBlankCard(this.recordId || null);
+        const newCard = createBlankCard(this.accountId);
         this.cards = [...collapsed, newCard];
 
         // eslint-disable-next-line @lwc/lwc/no-async-operation
@@ -253,16 +443,14 @@ export default class RequestRide extends LightningElement {
         let updatedCards = this.cards.filter(c => c.id !== cardId);
 
         if (updatedCards.length === 0) {
-            this.cards = [createBlankCard(this.recordId || null)];
+            this.cards = [createBlankCard(this.accountId)];
             return;
         }
 
-        let expandIndex;
-        if (deletedIndex >= updatedCards.length) {
-            expandIndex = updatedCards.length - 1;
-        } else {
-            expandIndex = deletedIndex;
-        }
+        const expandIndex =
+            deletedIndex >= updatedCards.length
+                ? updatedCards.length - 1
+                : deletedIndex;
 
         this.cards = updatedCards.map((c, i) => ({
             ...c,
@@ -275,10 +463,11 @@ export default class RequestRide extends LightningElement {
 
         const lastCard = this.cards[this.cards.length - 1];
         const duplicated = {
-            ...lastCard,
+            ...JSON.parse(JSON.stringify(lastCard)),
             id: `card_${Date.now()}`,
-            accountId: this.recordId || lastCard.accountId || null,
-            isExpanded: true
+            accountId: this.accountId || lastCard.accountId || null,
+            isExpanded: true,
+            validationErrors: {}
         };
 
         const updated = this.cards.map(c => ({ ...c, isExpanded: false }));
@@ -286,10 +475,12 @@ export default class RequestRide extends LightningElement {
     }
 
     handleClearAll() {
-        this.cards = [createBlankCard(this.recordId || null)];
+        this.cards = [createBlankCard(this.accountId)];
     }
 
-    /* ── Confirm flow ── */
+    /* ─────────────────────────────────────────────
+       CONFIRM FLOW
+       ───────────────────────────────────────────── */
     handleConfirm() {
         const validatedCards = this.cards.map(c => ({
             ...c,
@@ -315,8 +506,8 @@ export default class RequestRide extends LightningElement {
             const firstErrorMessage = Object.values(errors)[0];
 
             this._showToast(
-                'Validation Error',
-                `Ride ${firstErrorIdx + 1}: ${firstErrorMessage}`,
+                this.labels.toastError,
+                format(this.labels.toastRidePrefix, firstErrorIdx + 1, firstErrorMessage),
                 'error'
             );
             return;
@@ -333,89 +524,150 @@ export default class RequestRide extends LightningElement {
         try {
             this.isSaving = true;
 
-            // 🚧 Apex placeholder — payload structure ready
-            const payload = {
-                contextRecordId: this.recordId || null,
-                rides: this.cards.map(c => ({
-                    accountId: c.accountId || null,
-                    isRoundTrip: c.isRoundTrip,
-                    pickupLocationId: c.pickupLocationId,
-                    destinationLocationId: c.destinationLocationId,
-                    rideDate: c.rideDate,
-                    appointmentStartTime: c.appointmentStartTime,
-                    approximateEndTime: c.approximateEndTime,
-                    personalItems: c.personalItems,
-                    bookingPurposes: c.bookingPurposes
-                }))
-            };
+            const payload = this.cards.map(c => ({
+                isRoundTrip: !!c.isRoundTrip,
+                pickupId: c.pickupLocationId ? String(c.pickupLocationId) : null,
+                destinationId: c.destinationLocationId ? String(c.destinationLocationId) : null,
+                rideDate: c.rideDate ? String(c.rideDate) : null,
+                appointmentStartTime: c.appointmentStartTime || null,
+                approximateEndTime: c.approximateEndTime || null,
+                bookingPurposes: Array.isArray(c.bookingPurposes) ? [...c.bookingPurposes] : [],
+                mobilityAids: Array.isArray(c.personalItems) ? [...c.personalItems] : []
+            }));
 
-            console.log('[RequestRide] Ready Apex payload:', JSON.stringify(payload));
+            // 🔥 Deep clone to strip LWC reactive proxies, then stringify for Apex
+            const cleanPayload = JSON.parse(JSON.stringify(payload));
+            const ridesJson = JSON.stringify(cleanPayload);
 
-            // 🚧 Simulate Apex call
-            await new Promise(r => setTimeout(r, 1200));
-
-            // Future:
-            // await createRides(payload);
+            const createdParentIds = await createRides({
+                ridesJson: ridesJson,
+                accountIdOverride: this.accountId
+            });
 
             this.isSaving = false;
             this.showConfirmModal = false;
 
             this._showToast(
-                'Success',
-                this.labels?.rideCreatedToast || 'Your ride requests have been created.',
+                this.labels.toastSuccess,
+                createdParentIds.length === 1
+                    ? this.labels.rideCreatedToast
+                    : format(this.labels.toastRidesCreatedMulti, createdParentIds.length),
                 'success'
             );
 
-            // Reset cards
-            this.cards = [createBlankCard(this.recordId || null)];
+            this._afterSaveNavigation(createdParentIds);
+
+            this.cards = [createBlankCard(this.accountId)];
 
         } catch (error) {
             this.isSaving = false;
-            this._showToast(
-                'Error',
-                error?.body?.message || 'Something went wrong saving your rides.',
-                'error'
-            );
+            const msg =
+                error?.body?.message ||
+                this.labels.errGeneric ||
+                this.labels.toastSaveFailed;
+
+            this._showToast(this.labels.toastError, msg, 'error');
+            // eslint-disable-next-line no-console
+            console.error('createRides error:', error);
         }
     }
 
-    /* ── Validation ── */
+    /* ─────────────────────────────────────────────
+       AFTER-SAVE NAVIGATION
+       ───────────────────────────────────────────── */
+    _afterSaveNavigation(createdParentIds) {
+        const internal = !!this.recordId;
+
+        if (internal) {
+            // Quick Action — Salesforce auto-closes modal and refreshes record
+            return;
+        }
+
+        if (createdParentIds.length === 1) {
+            // Portal → Ride Detail page
+            this[NavigationMixin.Navigate]({
+                type: 'comm__namedPage',
+                attributes: { name: 'Upcoming_Rides__c' },
+                state: { recordId: createdParentIds[0] }
+            });
+        } else {
+            // Portal → Upcoming Rides page
+            this[NavigationMixin.Navigate]({
+                type: 'comm__namedPage',
+                attributes: { name: 'Upcoming_Rides__c' }
+            });
+        }
+    }
+
+    /* ─────────────────────────────────────────────
+       VALIDATION (mirror of Apex rules)
+       ───────────────────────────────────────────── */
     _validateCard(card) {
         const errors = {};
 
-        if (!card.pickupLocationId) errors.pickupLocation = 'Pickup Location is required';
-        if (!card.destinationLocationId) errors.destinationLocation = 'Destination is required';
+        if (!card.pickupLocationId) {
+            errors.pickupLocation = this.labels.valPickupRequired;
+        }
+
+        if (!card.destinationLocationId) {
+            errors.destinationLocation = this.labels.valDestinationRequired;
+        }
 
         if (
             card.pickupLocationId &&
             card.destinationLocationId &&
             card.pickupLocationId === card.destinationLocationId
         ) {
-            errors.destinationLocation = 'Destination must be different from Pickup';
+            errors.destinationLocation = this.labels.valDifferentLocations;
+        } else {
+            // 🆕 One-way: validate time based on direction
+            const pickupIsHome = card.pickupIsHome === true;
+            const destinationIsHome = card.destinationIsHome === true;
+
+            if (pickupIsHome && !destinationIsHome) {
+                // Home → Hospital ⇒ Start Time required
+                if (!card.appointmentStartTime) {
+                    errors.appointmentStartTime = this.labels.valStartTimeRequired;
+                }
+            } else if (!pickupIsHome && destinationIsHome) {
+                // Hospital → Home ⇒ End Time required
+                if (!card.approximateEndTime) {
+                    errors.approximateEndTime = this.labels.valEndTimeRequired;
+                }
+            } else {
+                // Fallback — any time
+                const hasTime = card.appointmentStartTime || card.approximateEndTime;
+                if (!hasTime) errors.time = this.labels.valTimeRequired;
+            }
         }
 
-        if (!card.rideDate) errors.rideDate = 'Date is required';
+        if (!card.rideDate) {
+            errors.rideDate = this.labels.valDateRequired;
+        }
 
         if (card.rideDate) {
             const rideDate = new Date(card.rideDate);
             const minDate = new Date();
             minDate.setDate(minDate.getDate() + 3);
-
             if (rideDate < minDate) {
-                errors.rideDate = 'Date must be at least 3 days from today';
+                errors.rideDate = this.labels.valDateMin3Days;
             }
         }
 
         if (card.isRoundTrip) {
-            if (!card.appointmentStartTime) errors.appointmentStartTime = 'Start Time is required';
-            if (!card.approximateEndTime) errors.approximateEndTime = 'End Time is required';
+            if (!card.appointmentStartTime) {
+                errors.appointmentStartTime = this.labels.valStartTimeRequired;
+            }
+            if (!card.approximateEndTime) {
+                errors.approximateEndTime = this.labels.valEndTimeRequired;
+            }
 
             if (
                 card.appointmentStartTime &&
                 card.approximateEndTime &&
                 card.appointmentStartTime === card.approximateEndTime
             ) {
-                errors.timeOrder = 'Start and End time cannot be the same';
+                errors.timeOrder = this.labels.valTimesEqual;
             }
 
             if (
@@ -423,16 +675,21 @@ export default class RequestRide extends LightningElement {
                 card.approximateEndTime &&
                 card.appointmentStartTime > card.approximateEndTime
             ) {
-                errors.timeOrder = 'End Time must be after Start Time';
+                errors.timeOrder = this.labels.valEndAfterStart;
             }
         } else {
             const hasTime = card.appointmentStartTime || card.approximateEndTime;
-            if (!hasTime) errors.time = 'Time is required';
+            if (!hasTime) {
+                errors.time = this.labels.valTimeRequired;
+            }
         }
 
         return errors;
     }
 
+    /* ─────────────────────────────────────────────
+       UTIL
+       ───────────────────────────────────────────── */
     _showToast(title, message, variant) {
         this.dispatchEvent(new ShowToastEvent({ title, message, variant }));
     }

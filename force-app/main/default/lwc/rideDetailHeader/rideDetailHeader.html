@@ -1,3 +1,10 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-08-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
 <template>
     <div class="header-container">
         <div class="slds-grid slds-wrap slds-grid_vertical-align-start">
@@ -20,9 +27,17 @@
                     </button>
                 </template> -->
                 <template lwc:if={showDuplicateButton}>
-                    <button class="btn-action btn-outline" onclick={handleDuplicate}>
-                        <lightning-icon icon-name="utility:copy" size="xx-small" class="btn-icon-dark"></lightning-icon>
-                        {labels.duplicateRide}
+                    <button class="btn-action btn-outline" onclick={handleDuplicateRide}>
+
+                        <template lwc:if={isDuplicating}>
+                            <lightning-spinner size="small" variant="brand"></lightning-spinner>
+                        </template>
+                        <template lwc:else>
+                            <lightning-icon icon-name="utility:copy" size="xx-small"
+                                class="btn-icon-dark"></lightning-icon>
+                            {labels.duplicateRide}
+                        </template>
+
                     </button>
                 </template>
                 <template lwc:if={showEditButton}>
@@ -34,7 +49,8 @@
         </div>
         <template lwc:if={showContactMessage}>
             <p class="contact-message">
-                {labels.contactMessage} <a href="javascript:void(0)" class="contact-link">{labels.contactSpecialists}</a>.
+                {labels.contactMessage} <a href="javascript:void(0)"
+                    class="contact-link">{labels.contactSpecialists}</a>.
             </p>
         </template>
     </div>

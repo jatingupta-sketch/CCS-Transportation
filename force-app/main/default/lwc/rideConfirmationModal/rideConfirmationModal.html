@@ -1,112 +1,211 @@
 <!--
-  @description       : 
-  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
-  @group             : 
-  @last modified on  : 06-04-2026
-  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+  @description       : Confirmation modal for Request Ride flow.
+                       Shows summary of all rides and final Confirm action.
+  @author            : Jatin Gupta (NeuraFlash)
+  @group             : Wheels of Hope
+  @last modified on  : 06-08-2026
 -->
 <template>
     <template lwc:if={isOpen}>
         <section class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div class="modal-container">
 
-                <!-- Header -->
+                <!-- ───── Header ───── -->
                 <header class="modal-header">
                     <h2 id="modal-title" class="modal-title">{labels.confirmTitle}</h2>
-                    <button class="modal-close" type="button" onclick={handleClose} aria-label="Close">
-                        <lightning-icon icon-name="utility:close" size="small" class="modal-close-icon"></lightning-icon>
+                    <button class="modal-close" type="button" onclick={handleClose} disabled={isSaving}
+                        aria-label="Close">
+                        <lightning-icon icon-name="utility:close" size="small"
+                            class="modal-close-icon"></lightning-icon>
                     </button>
                 </header>
 
-                <!-- Body -->
+                <!-- ───── Body ───── -->
                 <div class="modal-body">
+                    
 
-                    <template for:each={ridesForReview} for:item="ride" for:index="idx">
-                        <div key={ride.id} class="ride-block">
+<template for:each={ridesForReview} for:item="ride" for:index="idx">
+    <div key={ride.id} class="ride-block">
 
-                            <h3 class="ride-title">
-                                {ride.titleLabel}
-                                <span class={ride.badgeClass}>{ride.badgeText}</span>
-                            </h3>
+        <!-- Title + Badge -->
+        <h3 class="ride-title">
+            {ride.titleLabel}
+            <span class={ride.badgeClass}>{ride.badgeText}</span>
+        </h3>
 
-                            <div class="ride-grid">
-                                <div class="grid-row">
-                                    <span class="grid-label">{labels.pickupLocation}</span>
-                                    <span class="grid-value">{ride.pickupLabel}</span>
-                                </div>
+        <!-- ════════ ONE-WAY: Single Card ════════ -->
+        <template lwc:if={ride.isOneWay}>
+            <div class="ride-grid">
 
-                                <div class="grid-row">
-                                    <span class="grid-label">{labels.destination}</span>
-                                    <span class="grid-value">{ride.destinationLabel}</span>
-                                </div>
+                <div class="grid-row">
+                    <span class="grid-label">{labels.pickupLocation}</span>
+                    <span class="grid-value">{ride.pickupLabel}</span>
+                </div>
 
-                                <div class="grid-row">
-                                    <span class="grid-label">{labels.date}</span>
-                                    <span class="grid-value">{ride.dateLabel}</span>
-                                </div>
+                <div class="grid-row">
+                    <span class="grid-label">{labels.destination}</span>
+                    <span class="grid-value">{ride.destinationLabel}</span>
+                </div>
 
-                                <!-- Time fields: One-way OR round-trip -->
-                                <template lwc:if={ride.isRoundTrip}>
-                                    <div class="grid-row">
-                                        <span class="grid-label">{labels.startTime}</span>
-                                        <span class="grid-value">{ride.startTimeLabel}</span>
-                                    </div>
-                                    <div class="grid-row">
-                                        <span class="grid-label">{labels.endTime}</span>
-                                        <span class="grid-value">{ride.endTimeLabel}</span>
-                                    </div>
-                                </template>
+                <div class="grid-row">
+                    <span class="grid-label">{labels.date}</span>
+                    <span class="grid-value">{ride.dateLabel}</span>
+                </div>
 
-                                <template lwc:if={ride.isOneWay}>
-                                    <div class="grid-row">
-                                        <span class="grid-label">{labels.appointmentTime}</span>
-                                        <span class="grid-value">{ride.oneWayTimeLabel}</span>
-                                    </div>
-                                </template>
+                <template lwc:if={ride.showOneWayStart}>
+                    <div class="grid-row">
+                        <span class="grid-label">{labels.appointmentStart}</span>
+                        <span class="grid-value">{ride.oneWayStartLabel}</span>
+                    </div>
+                </template>
 
-                                <div class="grid-row">
-                                    <span class="grid-label">{labels.personalItems}</span>
-                                    <span class="grid-value">{ride.personalItemsLabel}</span>
-                                </div>
+                <template lwc:if={ride.showOneWayEnd}>
+                    <div class="grid-row">
+                        <span class="grid-label">{labels.approximateEnd}</span>
+                        <span class="grid-value">{ride.oneWayEndLabel}</span>
+                    </div>
+                </template>
 
-                                <div class="grid-row">
-                                    <span class="grid-label">{labels.passengers}</span>
-                                    <span class="grid-value">{labels.myself}</span>
-                                </div>
+                <template lwc:if={ride.showOneWayFallback}>
+                    <div class="grid-row">
+                        <span class="grid-label">{labels.appointmentTime}</span>
+                        <span class="grid-value">{ride.oneWayFallbackLabel}</span>
+                    </div>
+                </template>
 
-                                <div class="grid-row">
-                                    <span class="grid-label">{labels.bookingPurposes}</span>
-                                    <span class="grid-value">{ride.bookingPurposesLabel}</span>
-                                </div>
-                            </div>
+                <div class="grid-row">
+                    <span class="grid-label">{labels.personalItems}</span>
+                    <span class="grid-value">{ride.personalItemsLabel}</span>
+                </div>
 
+                <div class="grid-row">
+                    <span class="grid-label">{labels.passengers}</span>
+                    <span class="grid-value">{labels.myself}</span>
+                </div>
+
+                <div class="grid-row">
+                    <span class="grid-label">{labels.bookingPurposes}</span>
+                    <span class="grid-value">{ride.bookingPurposesLabel}</span>
+                </div>
+
+            </div>
+        </template>
+
+        <!-- ════════ ROUND TRIP: Two Cards Side-by-Side ════════ -->
+        <template lwc:if={ride.isRoundTrip}>
+            <div class="round-trip-grid">
+
+                <!-- LEFT: Outbound Trip -->
+                <div class="trip-card outbound-card">
+                    <h4 class="trip-card-title">
+                        <lightning-icon icon-name="utility:forward" size="x-small" class="trip-icon"></lightning-icon>
+                        {ride.outbound.title}
+                    </h4>
+
+                    <div class="ride-grid">
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.pickupLocation}</span>
+                            <span class="grid-value">{ride.outbound.pickupLabel}</span>
                         </div>
-                    </template>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.destination}</span>
+                            <span class="grid-value">{ride.outbound.destinationLabel}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.date}</span>
+                            <span class="grid-value">{ride.outbound.dateLabel}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{ride.outbound.timeFieldLabel}</span>
+                            <span class="grid-value">{ride.outbound.timeValue}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.personalItems}</span>
+                            <span class="grid-value">{ride.outbound.personalItemsLabel}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.passengers}</span>
+                            <span class="grid-value">{labels.myself}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.bookingPurposes}</span>
+                            <span class="grid-value">{ride.outbound.bookingPurposesLabel}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Return Trip -->
+                <div class="trip-card return-card">
+                    <h4 class="trip-card-title">
+                        <lightning-icon icon-name="utility:back" size="x-small" class="trip-icon"></lightning-icon>
+                        {ride.returnTrip.title}
+                    </h4>
+
+                    <div class="ride-grid">
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.pickupLocation}</span>
+                            <span class="grid-value">{ride.returnTrip.pickupLabel}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.destination}</span>
+                            <span class="grid-value">{ride.returnTrip.destinationLabel}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.date}</span>
+                            <span class="grid-value">{ride.returnTrip.dateLabel}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{ride.returnTrip.timeFieldLabel}</span>
+                            <span class="grid-value">{ride.returnTrip.timeValue}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.personalItems}</span>
+                            <span class="grid-value">{ride.returnTrip.personalItemsLabel}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.passengers}</span>
+                            <span class="grid-value">{labels.myself}</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">{labels.bookingPurposes}</span>
+                            <span class="grid-value">{ride.returnTrip.bookingPurposesLabel}</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </template>
+
+    </div>
+</template>
 
                 </div>
 
-                <!-- Footer -->
+                <!-- ───── Saving overlay (covers whole modal body) ───── -->
+                <template lwc:if={isSaving}>
+                    <div class="modal-saving-overlay">
+                        <lightning-spinner alternative-text="Saving" size="medium" variant="brand"></lightning-spinner>
+                        <p class="saving-message">{labels.saving}</p>
+                    </div>
+                </template>
+
+                <!-- ───── Footer ───── -->
                 <footer class="modal-footer">
-                    <button
-                        class="btn-secondary"
-                        type="button"
-                        onclick={handleClose}
-                        disabled={isSaving}>
+                    <button class="btn-secondary" type="button" onclick={handleClose} disabled={isSaving}>
                         {labels.makeChanges}
                     </button>
 
-                    <button
-                        class="btn-primary"
-                        type="button"
-                        onclick={handleConfirm}
-                        disabled={isSaving}>
+                    <button class="btn-primary" type="button" onclick={handleConfirm} disabled={isSaving}>
 
                         <template lwc:if={isSaving}>
-                            <lightning-spinner alternative-text="Saving" size="small" variant="inverse"></lightning-spinner>
-                            <span class="btn-text">{labels.saving}</span>
+                            <div class="btn-saving">
+                                <lightning-spinner alternative-text="Saving" size="small"
+                                    variant="inverse"></lightning-spinner>
+                                <span class="btn-text">{labels.saving}</span>
+                            </div>
                         </template>
 
-                        <template lwc:if={notSaving}>
+                        <template lwc:else>
                             <span class="btn-text">{labels.confirm}</span>
                         </template>
                     </button>

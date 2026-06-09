@@ -1,61 +1,107 @@
+<!--
+  @description       : Date + Time picker with 3 modes (Direction-aware)
+                         - 'roundTrip'   → Date + Start + End (side-by-side)
+                         - 'oneWayStart' → Date + Appointment Start (Home → Hospital)
+                         - 'oneWayEnd'   → Date + Approximate End   (Hospital → Home)
+  @author            : Jatin Gupta (NeuraFlash)
+  @group             : Wheels of Hope
+-->
 <template>
-    <h3 class="section-heading">{labels.selectDay}</h3>
-    <div class="slds-grid slds-wrap slds-gutters">
-        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
-            <label class="field-label">{labels.date}</label>
-            <input
-                type="date"
-                class="field-input"
-                value={normalizedDateValue}
-                data-field="date"
-                onchange={handleChange}
-                min={minSelectableDate} />
-        </div>
-    </div>
+    <div class="datetime-container">
 
-    <h3 class="section-heading">{labels.selectTime}</h3>
-    <div class="slds-grid slds-wrap slds-gutters">
+        <!-- ═══════════ SELECT DAY ═══════════ -->
+        <h3 class="section-heading">{labels.selectDay}</h3>
 
-        <template lwc:if={isRoundTrip}>
-            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
-                <label class="field-label">{labels.appointmentStart}</label>
-                <select class="field-select"
-                        value={safeStartTimeValue}
-                        data-field="startTime"
-                        onchange={handleChange}>
-                    <option value=""></option>
-                    <template for:each={timeOptions} for:item="time">
-                        <option key={time.value} value={time.value}>{time.label}</option>
+        <div class="date-row">
+            <div class="field-row date-field">
+                <label class="field-label">
+                    {labels.date}
+                    <template lwc:if={isDateRequired}>
+                        <span class="required-asterisk">*</span>
                     </template>
-                </select>
+                </label>
+                <input type="date" class="field-input" data-field="date" value={normalizedDateValue}
+                    min={minSelectableDate} onchange={handleDateChange} />
             </div>
+        </div>
 
-            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
-                <label class="field-label">{labels.approximateEnd}</label>
-                <select class="field-select"
-                        value={safeEndTimeValue}
-                        data-field="endTime"
+        <!-- ═══════════ SELECT TIME ═══════════ -->
+        <h3 class="section-heading">{labels.selectTime}</h3>
+
+        <!-- ROUND TRIP — Start + End side-by-side -->
+        <template lwc:if={isRoundTrip}>
+            <div class="time-row">
+                <div class="field-row time-field">
+                    <label class="field-label">
+                        {labels.appointmentStart}
+                        <template lwc:if={isStartTimeRequired}>
+                            <span class="required-asterisk">*</span>
+                        </template>
+                    </label>
+                    <select class="field-select" data-field="startTime" value={safeStartTimeValue}
                         onchange={handleChange}>
-                    <option value=""></option>    
-                <template for:each={filteredEndTimeOptions} for:item="time">
-                    <option key={time.value} value={time.value}>{time.label}</option>
-                </template>
-                </select>
+                        <option value="">{labels.selectTime}</option>
+                        <template for:each={timeOptions} for:item="opt">
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                        </template>
+                    </select>
+                </div>
+
+                <div class="field-row time-field">
+                    <label class="field-label">
+                        {labels.approximateEnd}
+                        <template lwc:if={isEndTimeRequired}>
+                            <span class="required-asterisk">*</span>
+                        </template>
+                    </label>
+                    <select class="field-select" data-field="endTime" value={safeEndTimeValue} onchange={handleChange}>
+                        <option value="">{labels.selectTime}</option>
+                        <template for:each={filteredEndTimeOptions} for:item="opt">
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                        </template>
+                    </select>
+                </div>
             </div>
         </template>
 
-        <template lwc:if={isOneWay}>
-            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
-                <label class="field-label">{oneWayTimeLabel}</label>
-                <select class="field-select"
-                        value={safeOneWayTimeValue}
-                        data-field={oneWayTimeField}
+        <!-- ONE-WAY START — Home → Hospital -->
+        <template lwc:if={isOneWayStart}>
+            <div class="time-row">
+                <div class="field-row time-field">
+                    <label class="field-label">
+                        {labels.appointmentStart}
+                        <template lwc:if={isStartTimeRequired}>
+                            <span class="required-asterisk">*</span>
+                        </template>
+                    </label>
+                    <select class="field-select" data-field="startTime" value={safeStartTimeValue}
                         onchange={handleChange}>
-                    <option value=""></option>
-                    <template for:each={timeOptions} for:item="time">
-                        <option key={time.value} value={time.value}>{time.label}</option>
-                    </template>
-                </select>
+                        <option value="">{labels.selectTime}</option>
+                        <template for:each={timeOptions} for:item="opt">
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                        </template>
+                    </select>
+                </div>
+            </div>
+        </template>
+
+        <!-- ONE-WAY END — Hospital → Home -->
+        <template lwc:if={isOneWayEnd}>
+            <div class="time-row">
+                <div class="field-row time-field">
+                    <label class="field-label">
+                        {labels.approximateEnd}
+                        <template lwc:if={isEndTimeRequired}>
+                            <span class="required-asterisk">*</span>
+                        </template>
+                    </label>
+                    <select class="field-select" data-field="endTime" value={safeEndTimeValue} onchange={handleChange}>
+                        <option value="">{labels.selectTime}</option>
+                        <template for:each={timeOptions} for:item="opt">
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                        </template>
+                    </select>
+                </div>
             </div>
         </template>
 

@@ -12,5 +12,5 @@ export default class RideDetailHeader extends LightningElement {
 
     handleEdit() { this.dispatchEvent(new CustomEvent('editride')); }
     handleCancel() { this.dispatchEvent(new CustomEvent('cancelride')); }
-    handleDuplicate() { this.dispatchEvent(new CustomEvent('duplicateride')); }
+    handleDuplicateRide() { this.dispatchEvent(new CustomEvent('duplicateride')); }
 }

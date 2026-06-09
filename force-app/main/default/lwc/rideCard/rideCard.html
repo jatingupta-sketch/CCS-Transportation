@@ -2,7 +2,7 @@
   @description       :
   @author            : ChangeMeIn@UserSettingsUnder.SFDoc
   @group             :
-  @last modified on  : 06-02-2026
+  @last modified on  : 06-09-2026
   @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 -->
 <template>
@@ -20,19 +20,15 @@
                 <div class="toggle-container" onclick={stopPropagation}>
                     <span class="toggle-label">{labels.thisIsRoundTrip}</span>
                     <label class="toggle-switch">
-                        <input
-                            type="checkbox"
-                            checked={cardData.isRoundTrip}
-                            data-field="isRoundTrip"
-                            onchange={handleRoundTripToggle}
-                        />
+                        <input type="checkbox" checked={cardData.isRoundTrip} data-field="isRoundTrip"
+                            onchange={handleRoundTripToggle} />
                         <span class="toggle-slider"></span>
                     </label>
                 </div>
 
                 <!-- Delete button -->
                 <template lwc:if={showDeleteButton}>
-                    <button class="delete-btn" onclick={handleDeleteClick} title="Delete this ride" type="button">
+                    <button class="delete-btn" onclick={handleDeleteClick} title={labels.deleteRide} type="button">
                         <lightning-icon icon-name="utility:delete" size="small" class="delete-icon"></lightning-icon>
                     </button>
                 </template>
@@ -60,17 +56,35 @@
                 <!-- Locations row -->
                 <div class="slds-grid slds-wrap slds-gutters_x-large">
                     <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
-                        <c-ride-location-selector field-label={labels.pickupLocation} field-id="pickupLocation"
-                            options={locationOptions} value={cardData.pickupLocationId}
-                            onlocationchange={handleLocationChange}>
-                        </c-ride-location-selector>
+                        <c-ride-location-lookup
+                                field-label={labels.pickupLocation}
+                                field-id="pickupLocation"
+                                placeholder={labels.searchPlaceholder}
+                                options={locationOptions}
+                                value={cardData.pickupLocationId}
+                                is-loading={isLoadingLocations}
+                                loading-label={labels.loadingLocations}
+                                no-matches-label={labels.noMatches}
+                                onlocationchange={handleLocationChange}
+                                excluded-value={cardData.destinationLocationId}
+                                required>
+                        </c-ride-location-lookup>
                     </div>
 
                     <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
-                        <c-ride-location-selector field-label={labels.destination} field-id="destinationLocation"
-                            options={locationOptions} value={cardData.destinationLocationId}
-                            onlocationchange={handleLocationChange}>
-                        </c-ride-location-selector>
+                        <c-ride-location-lookup
+                            field-label={labels.destination}
+                            field-id="destinationLocation"
+                            placeholder={labels.searchPlaceholder}
+                            options={locationOptions}
+                            value={cardData.destinationLocationId}
+                            is-loading={isLoadingLocations}
+                            loading-label={labels.loadingLocations}
+                            no-matches-label={labels.noMatches}
+                            onlocationchange={handleLocationChange}
+                            excluded-value={cardData.pickupLocationId}
+                            required>
+                        </c-ride-location-lookup>
                     </div>
                 </div>
 
@@ -142,12 +156,12 @@
                     <!-- Round-trip: separate Start / End -->
                     <template lwc:if={cardData.isRoundTrip}>
                         <div class="summary-field">
-                            <span class="summary-label">Start</span>
+                            <span class="summary-label">{labels.appointmentStart}</span>
                             <span class="summary-value">{summaryStartTime}</span>
                         </div>
 
                         <div class="summary-field">
-                            <span class="summary-label">End</span>
+                            <span class="summary-label">{labels.approximateEnd}</span>
                             <span class="summary-value">{summaryEndTime}</span>
                         </div>
                     </template>

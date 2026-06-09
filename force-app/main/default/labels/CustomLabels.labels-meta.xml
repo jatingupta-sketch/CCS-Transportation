@@ -366,7 +366,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Action button</shortDescription>
-        <value>Duplicate Ride</value>
+        <value>Duplicate Above Ride</value>
     </labels>
     <labels>
         <fullName>ride_NoUpcomingRides</fullName>
@@ -854,7 +854,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Card title prefix (Ride 1, Ride 2)</shortDescription>
-        <value>Ride</value>
+        <value>Request</value>
     </labels>
     <labels>
         <fullName>ride_ClearAll</fullName>
@@ -1266,5 +1266,179 @@
         <protected>true</protected>
         <shortDescription>Back to Rides</shortDescription>
         <value>Back to Rides</value>
+    </labels>
+    <labels>
+        <fullName>ride_Err_Generic</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Something went wrong. Please try again.</shortDescription>
+        <value>Something went wrong. Please try again.</value>
+    </labels>
+    <labels>
+        <fullName>ride_Err_Validation</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Validation error</shortDescription>
+        <value>Validation error</value>
+    </labels>
+    <labels>
+        <fullName>ride_LoadingLocations</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Placeholder text while location data loads</shortDescription>
+        <value>Loading locations...</value>
+    </labels>
+    <labels>
+        <fullName>ride_Status_Complete</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Card status tooltip - complete</shortDescription>
+        <value>Complete</value>
+    </labels>
+    <labels>
+        <fullName>ride_Status_HasErrors</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Card status tooltip - has errors</shortDescription>
+        <value>Has errors</value>
+    </labels>
+    <labels>
+        <fullName>ride_Status_Incomplete</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Card status tooltip - incomplete</shortDescription>
+        <value>Incomplete</value>
+    </labels>
+    <labels>
+        <fullName>ride_Toast_Error</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast title - Error</shortDescription>
+        <value>Error</value>
+    </labels>
+    <labels>
+        <fullName>ride_Toast_RidePrefix</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast prefix - Request {0}: {1}</shortDescription>
+        <value>Request {0}: {1}</value>
+    </labels>
+    <labels>
+        <fullName>ride_Toast_RidesCreatedMulti</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast - {0} rides created successfully</shortDescription>
+        <value>{0} rides created successfully.</value>
+    </labels>
+    <labels>
+        <fullName>ride_Toast_SaveFailed</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast fallback when save fails</shortDescription>
+        <value>Something went wrong saving your rides.</value>
+    </labels>
+    <labels>
+        <fullName>ride_Toast_Success</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast title - Success</shortDescription>
+        <value>Success</value>
+    </labels>
+    <labels>
+        <fullName>ride_Toast_Warning</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast title - Warning</shortDescription>
+        <value>Warning</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_DateMin3Days</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - Date must be at least 3 days away</shortDescription>
+        <value>Date must be at least 3 days from today</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_DateRequired</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - Date required</shortDescription>
+        <value>Date is required</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_DestinationRequired</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - Destination required</shortDescription>
+        <value>Destination is required</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_DifferentLocations</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - Pickup and Destination must differ</shortDescription>
+        <value>Destination must be different from Pickup</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_EndAfterStart</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - End must be after Start</shortDescription>
+        <value>End Time must be after Start Time</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_EndTimeRequired</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - End time required</shortDescription>
+        <value>End Time is required</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_PickupRequired</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - Pickup required</shortDescription>
+        <value>Pickup Location is required</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_StartTimeRequired</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - Start time required</shortDescription>
+        <value>Start Time is required</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_TimeRequired</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - Time required for One Way</shortDescription>
+        <value>Time is required</value>
+    </labels>
+    <labels>
+        <fullName>ride_Val_TimesEqual</fullName>
+        <categories>Wheels of Hope</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation - Start and End time same</shortDescription>
+        <value>Start and End time cannot be the same</value>
     </labels>
 </CustomLabels>

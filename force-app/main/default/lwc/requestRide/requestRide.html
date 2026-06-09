@@ -1,68 +1,100 @@
 <!--
-  @description       : 
-  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
-  @group             : 
-  @last modified on  : 06-02-2026
-  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+  @description       : Request Ride parent template
+  @author            : Jatin Gupta (NeuraFlash)
+  @group             : Wheels of Hope
+  @last modified on  : 06-08-2026
 -->
 <template>
     <div class="ride-container">
 
-        <!-- Title -->
-        <!-- <div class="header-row">
-            <h1 class="page-title">{labels.requestARide}</h1>
-        </div> -->
+        <!-- ───── Header ───── -->
         <div class="header-row">
             <h1 class="page-title">{labels.requestARide}</h1>
+
             <template lwc:if={showClearAll}>
-                <button class="btn-clear-all" onclick={handleClearAll} type="button">
-            <lightning-icon icon-name="utility:refresh" size="x-small" class="clear-icon"></lightning-icon>
-            {labels.clearAllRequests}
-        </button>
+                <button class="btn-clear-all" onclick={handleClearAll} type="button" disabled={isSaving}>
+                    <lightning-icon icon-name="utility:refresh" size="x-small" class="clear-icon"></lightning-icon>
+                    {labels.clearAllRequests}
+                </button>
             </template>
         </div>
 
-        <!-- Scrollable cards area -->
-        <div class="cards-scroll-area">
-            <template for:each={cards} for:item="card" for:index="idx">
-                <c-ride-card key={card.id} card-data={card} card-index={idx} show-delete-button={showDeleteButtons}
-                    labels={labels} location-options={locationOptions} time-options={timeOptions}
-                    personal-item-options={personalItemOptions} booking-purpose-options={bookingPurposeOptions}
-                    oncardtoggle={handleCardToggle} onfieldchange={handleFieldChange} ondeletecard={handleDeleteCard}>
-                </c-ride-card>
-            </template>
-
-            <!-- Add card button -->
-            <div class="add-card-row">
-                <button class="btn-add-card" onclick={handleAddCard} type="button">
-                    <lightning-icon icon-name="utility:add" size="x-small" class="add-icon"></lightning-icon>
-                    {labels.addAnotherRide}
-                </button>
+        <!-- ───── Loading state (initial Apex load) ───── -->
+        <template lwc:if={isLoadingInitial}>
+            <div class="initial-loading">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                <p class="loading-text">{labels.loadingLocations}</p>
             </div>
-            <div class="add-card-row">
-                <button class="btn-add-card" onclick={handleDuplicateAbove} type="button">
-                    <lightning-icon icon-name="utility:add" size="x-small" class="add-icon"></lightning-icon>
-                    Duplicate Above Ride
-                </button>
-            </div>
-        </div>
+        </template>
 
-        <!-- Sticky bottom bar -->
+        <!-- ───── Scrollable cards area ───── -->
+        <template lwc:else>
+            <div class="cards-scroll-area">
+                <template for:each={cards} for:item="card" for:index="idx">
+                    <c-ride-card
+                        key={card.id}
+                        card-data={card}
+                        card-index={idx}
+                        show-delete-button={showDeleteButtons}
+                        labels={labels}
+                        location-options={locationOptions}
+                        time-options={timeOptions}
+                        personal-item-options={personalItemOptions}
+                        booking-purpose-options={bookingPurposeOptions}
+                        is-loading-locations={isLoadingInitial}
+                        oncardtoggle={handleCardToggle}
+                        onfieldchange={handleFieldChange}
+                        ondeletecard={handleDeleteCard}>
+                    </c-ride-card>
+                </template>
+
+                <!-- Add card buttons -->
+                <div class="add-card-row">
+                    <button class="btn-add-card" onclick={handleAddCard} type="button" disabled={isSaving}>
+                        <lightning-icon icon-name="utility:add" size="x-small" class="add-icon"></lightning-icon>
+                        {labels.addAnotherRide}
+                    </button>
+                </div>
+
+                <div class="add-card-row">
+                    <button class="btn-add-card" onclick={handleDuplicateAbove} type="button" disabled={isSaving}>
+                        <lightning-icon icon-name="utility:add" size="x-small" class="add-icon"></lightning-icon>
+                        {labels.duplicateAbove}
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ───── Sticky bottom confirm bar ───── -->
         <div class="sticky-bottom">
             <button class="btn-confirm" onclick={handleConfirm} disabled={isSaving} type="button">
                 <template lwc:if={isSaving}>
-                    <lightning-spinner alternative-text="Saving" size="small" variant="inverse"></lightning-spinner>
-                    <span class="confirm-text">{labels.confirmingRides}</span>
+                    <div class="confirm-saving">
+                        <lightning-spinner alternative-text="Saving" size="small" variant="inverse"></lightning-spinner>
+                        <span class="confirm-text">{labels.confirmingRides}</span>
+                    </div>
                 </template>
-                <template lwc:if={notSaving}>
+                <template lwc:else>
                     <span class="confirm-text">{labels.confirmRideRequest}</span>
                 </template>
             </button>
         </div>
-        <!-- Confirmation Modal -->
-        <c-ride-confirmation-modal is-open={showConfirmModal} is-saving={isSaving} cards={cards} labels={labels}
-            location-options={locationOptions} time-options={timeOptions} personal-item-options={personalItemOptions}
-            booking-purpose-options={bookingPurposeOptions} onclose={handleCloseConfirm} onconfirm={handleConfirmFinal}>
+
+        <!-- ───── Confirmation Modal ───── -->
+        <c-ride-confirmation-modal
+            is-open={showConfirmModal}
+            is-saving={isSaving}
+            cards={cards}
+            labels={labels}
+            location-options={locationOptions}
+            time-options={timeOptions}
+            personal-item-options={personalItemOptions}
+            booking-purpose-options={bookingPurposeOptions}
+            onclose={handleCloseConfirm}
+            onconfirm={handleConfirmFinal}>
         </c-ride-confirmation-modal>
     </div>
+    <template lwc:if={isLoadingDuplicate}>
+    <lightning-spinner alternative-text="Preparing duplicate..." size="medium"></lightning-spinner>
+</template>
 </template>

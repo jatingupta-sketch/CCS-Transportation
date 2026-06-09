@@ -1,0 +1,221 @@
+:host {
+    display: block;
+}
+
+.lookup-container {
+    position: relative;
+    width: 100%;
+}
+
+.field-label {
+    font-size: 12px;
+    color: #444;
+    margin-bottom: 4px;
+    display: block;
+    font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────
+   INPUT WRAPPER (shared)
+   ───────────────────────────────────────────── */
+.lookup-input {
+    border: 1px solid #c0c0c0;
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: #fff;
+    cursor: text;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 38px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lookup-input:hover:not(.loading-state) {
+    border-color: #8a8a8a;
+}
+
+.lookup-input.open {
+    border-color: #0070d2;
+    box-shadow: 0 0 0 3px rgba(0, 112, 210, 0.12);
+}
+
+/* ─────────────────────────────────────────────
+   SEARCH INPUT
+   ───────────────────────────────────────────── */
+.search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+    color: #181818;
+}
+
+.search-input::placeholder {
+    color: #9a9a9a;
+}
+
+.search-icon {
+    color: #9a9a9a;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────
+   LOADING STATE
+   ───────────────────────────────────────────── */
+.lookup-input.loading-state {
+    background: #f4f6f9;
+    border-color: #d8dde6;
+    cursor: not-allowed;
+    color: #5e6c84;
+    gap: 10px;
+}
+
+.loading-spinner {
+    position: static;
+    --slds-c-spinner-color-foreground: #5e6c84;
+    flex-shrink: 0;
+    margin-left: 2px;
+}
+
+.loading-text {
+    font-size: 14px;
+    color: #5e6c84;
+    font-style: italic;
+}
+
+/* ─────────────────────────────────────────────
+   SELECTED CHIP / PILL
+   ───────────────────────────────────────────── */
+.lookup-input.has-selection {
+    padding: 6px 8px;
+    cursor: default;
+}
+
+.selection-chip {
+    display: inline-flex;
+    align-items: center;
+    background: #ecf3fb;
+    color: #014486;
+    border: 1px solid #c6dcf3;
+    border-radius: 999px;
+    padding: 4px 6px 4px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    max-width: 100%;
+    gap: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.selection-chip:hover {
+    background: #dfeaf8;
+    border-color: #a4c6ed;
+}
+
+.chip-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+}
+
+.chip-clear {
+    background: rgba(0, 0, 0, 0.05);
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, transform 0.1s ease;
+    margin-left: 2px;
+}
+
+.chip-clear:hover {
+    background: #c00;
+}
+
+.chip-clear:hover .chip-clear-icon {
+    --slds-c-icon-color-foreground-default: #fff;
+}
+
+.chip-clear:active {
+    transform: scale(0.92);
+}
+
+.chip-clear-icon {
+    --slds-c-icon-color-foreground-default: #5e6c84;
+    pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────
+   DROPDOWN
+   ───────────────────────────────────────────── */
+.lookup-dropdown {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #d8dde6;
+    border-radius: 6px;
+    z-index: 1000;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.lookup-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #181818;
+    transition: background 0.1s ease;
+    display: flex;
+    align-items: center;
+}
+
+.lookup-item:hover {
+    background: #f4faff;
+}
+
+.lookup-item:active {
+    background: #e6f1fc;
+}
+
+.item-label {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lookup-empty {
+    padding: 14px;
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    font-style: italic;
+}
+.required-asterisk {
+    color: #c23934;
+    margin-left: 4px;
+    font-weight: 600;
+}
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .lookup-dropdown {
+        max-height: 200px;
+    }
+    .chip-text {
+        max-width: 160px;
+    }
+}

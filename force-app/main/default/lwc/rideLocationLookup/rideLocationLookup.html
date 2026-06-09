@@ -1,0 +1,69 @@
+<!--
+  @description       : Reusable lookup with search, pill-style chip,
+                       outside-click close, loading state.
+  @author            : Jatin Gupta (NeuraFlash)
+  @group             : Wheels of Hope
+  @last modified on  : 06-09-2026
+-->
+<template>
+    <div class="lookup-container">
+
+        <label class="field-label">
+            {fieldLabel}
+            <template lwc:if={required}>
+                <span class="required-asterisk">*</span>
+            </template>
+        </label>
+
+
+        <!-- ───── Loading state (disabled, no dropdown) ───── -->
+        <template lwc:if={isLoading}>
+            <div class="lookup-input loading-state">
+                <lightning-spinner alternative-text="Loading" size="x-small"
+                    class="loading-spinner"></lightning-spinner>
+                <span class="loading-text">{loadingLabel}</span>
+            </div>
+        </template>
+
+        <!-- ───── Selected chip / pill ───── -->
+        <template lwc:elseif={selectedLabel}>
+            <div class="lookup-input has-selection">
+                <div class="selection-chip">
+                    <span class="chip-text" title={selectedLabel}>{selectedLabel}</span>
+                    <button type="button" class="chip-clear" onclick={handleClear} aria-label="Clear selection"
+                        title="Clear">
+                        <lightning-icon icon-name="utility:close" size="xx-small"
+                            class="chip-clear-icon"></lightning-icon>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ───── Empty / search input ───── -->
+        <template lwc:else>
+            <div class={inputClass} onclick={openDropdown}>
+                <input type="text" class="search-input" placeholder={placeholder} value={searchText}
+                    oninput={handleInput} onfocus={openDropdown} />
+                <lightning-icon icon-name="utility:search" size="x-small" class="search-icon"></lightning-icon>
+            </div>
+        </template>
+
+        <!-- ───── Dropdown ───── -->
+        <template lwc:if={showDropdown}>
+            <div class="lookup-dropdown">
+                <template lwc:if={filteredOptions.length}>
+                    <template for:each={filteredOptions} for:item="opt">
+                        <div class="lookup-item" key={opt.value} data-value={opt.value} data-label={opt.label}
+                            data-ishome={opt.isHome} onclick={handleSelect}>
+                            <span class="item-label">{opt.label}</span>
+                        </div>
+                    </template>
+                </template>
+
+                <template lwc:if={noMatches}>
+                    <div class="lookup-empty">{noMatchesLabel}</div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

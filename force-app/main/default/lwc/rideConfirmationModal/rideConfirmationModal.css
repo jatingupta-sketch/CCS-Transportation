@@ -185,3 +185,163 @@
     .modal-footer { flex-direction: column-reverse; }
     .btn-primary, .btn-secondary { width: 100%; }
 }
+
+/* ───── Modal container needs relative positioning for overlay ───── */
+.modal-container {
+    position: relative;
+}
+
+/* ───── Saving overlay (covers modal body) ───── */
+.modal-saving-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 100;
+    border-radius: inherit;
+    backdrop-filter: blur(2px);
+}
+
+.saving-message {
+    color: #1a1a1a;
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+/* ───── Confirm button spinner ───── */
+.btn-primary {
+    position: relative;
+    min-width: 120px;          /* Prevent shrinkage when content swaps */
+}
+
+.btn-primary:disabled {
+    opacity: 0.95;
+    cursor: not-allowed;
+}
+
+.btn-saving {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 1.5rem;       /* Space for spinner */
+    position: relative;
+}
+
+.btn-saving lightning-spinner {
+    position: static;            /* Override default absolute positioning */
+}
+
+/* ───── Disable other buttons cleanly during save ───── */
+.btn-secondary:disabled,
+.modal-close:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* .badge.one-way {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.badge.round-trip {
+    background: #f3e5f5;
+    color: #6a1b9a;
+    border: 1px solid #ce93d8;
+} */
+/* ═══════════════════════════════════════════
+   RIDE TYPE BADGES (with !important to override base)
+   ═══════════════════════════════════════════ */
+.ride-title .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 10px;
+    line-height: 1.4;
+    white-space: nowrap;
+    vertical-align: middle;
+    border: 1px solid transparent;
+}
+
+.ride-title .badge.one-way {
+    background-color: #fff3e0 !important;
+    color: #b65a00 !important;
+    border-color: #ffcc80 !important;
+}
+
+.ride-title .badge.round-trip {
+    background-color: #e3f2fd !important;
+    color: #0070d2 !important;
+    border-color: #90caf9 !important;
+}
+
+/* ═══════════════════════════════════════════
+   ROUND TRIP — Two-Card Side-by-Side Layout
+   ═══════════════════════════════════════════ */
+.round-trip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.trip-card {
+    border: 1px solid #d8dde6;
+    border-radius: 8px;
+    padding: 14px 16px;
+    background-color: #ffffff;
+}
+
+.outbound-card {
+    border-top: 3px solid #0070d2;
+    background-color: #fafcff;
+}
+
+.return-card {
+    border-top: 3px solid #b65a00;
+    background-color: #fffaf5;
+}
+
+.trip-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.trip-icon {
+    --slds-c-icon-color-foreground-default: #5e6c84;
+}
+
+.outbound-card .trip-card-title {
+    color: #0070d2;
+}
+
+.return-card .trip-card-title {
+    color: #b65a00;
+}
+
+/* Mobile responsive — stack vertically */
+@media (max-width: 768px) {
+    .round-trip-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
